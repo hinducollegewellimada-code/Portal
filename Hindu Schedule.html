@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -581,18 +580,11 @@ select.whc-lg-input{background-image:linear-gradient(45deg,transparent 50%,#6373
       <div class="nav-section-title" style="margin-top:.5rem;">Summary & Print</div>
       <div id="summary-nav-items"></div>
       <div class="nav-section-title" id="manage-nav-title" style="margin-top:.5rem;display:none;">Principal Tools</div>
-      <div class="nav-item" id="manage-classes-btn" style="display:none;" onclick="openManageClasses()">
-        <i class="fas fa-school" style="color:var(--sky);"></i><span>Manage Classes</span>
-      </div>
       <div class="nav-item" id="school-summary-btn" style="display:none;" onclick="showSchoolSummary()">
         <i class="fas fa-globe" style="color:var(--sky);"></i><span>School Summary</span>
       </div>
     </div>
     <div class="sidebar-footer">
-      <a href="https://hinducollegewellimada-code.github.io/register/" target="_blank" rel="noopener" class="nav-item" style="text-decoration:none;color:inherit;border:1px solid rgba(6,182,212,.3);background:rgba(6,182,212,.08);margin-bottom:4px;">
-        <i class="fas fa-clipboard-check" style="color:#67e8f9;"></i>
-        <span style="color:#67e8f9;font-weight:800;">Attendance</span>
-      </a>
       <div class="nav-item" onclick="MARKS.logout()">
         <i class="fas fa-sign-out-alt"></i><span>Sign Out</span>
       </div>
@@ -607,9 +599,6 @@ select.whc-lg-input{background-image:linear-gradient(45deg,transparent 50%,#6373
       <div class="topbar-actions">
         <div class="badge badge-admin" id="topbar-period" style="font-size:.75rem;"></div>
         <div class="topbar-date" id="topbar-date"></div>
-        <a href="Hindu%20Attendance.html" style="display:inline-flex;align-items:center;gap:6px;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.35);color:#67e8f9;padding:.4rem .75rem;border-radius:8px;font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap;">
-          <i class="fas fa-clipboard-check"></i><span>Attendance</span>
-        </a>
         <button onclick="MARKS.toggleTheme()" title="Toggle Theme" style="background:none;border:1px solid var(--glass-border);color:var(--text-muted);cursor:pointer;padding:.45rem .65rem;border-radius:8px;font-size:.85rem;" id="theme-btn"><i class="fas fa-moon"></i></button>
         <button id="saveBtn" onclick="saveData()" style="display:none;" class="btn btn-success btn-sm"><i class="fas fa-save"></i> Save</button>
       </div>
@@ -903,7 +892,7 @@ async function initMarks() {
 }
 
 // Subject names must line up between what's typed in Teacher Management and what's
-// configured for a class (via Edit Subjects). Compare loosely (trim + case-insensitive)
+// configured for a class. Compare loosely (trim + case-insensitive)
 // so things like "Maths " vs "maths" still match instead of silently locking editing.
 function subjectsMatch(a, b) {
   return !!a && !!b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -987,7 +976,6 @@ function buildSidebarNav() {
 
   const isPrincipal = currentUser && currentUser.role === "principal";
   document.getElementById("manage-nav-title").style.display = isPrincipal ? "" : "none";
-  document.getElementById("manage-classes-btn").style.display = isPrincipal ? "" : "none";
   document.getElementById("school-summary-btn").style.display = isPrincipal ? "" : "none";
 }
 
@@ -1166,8 +1154,6 @@ function renderTable(cid) {
             style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);border-radius:8px;padding:.38rem .75rem .38rem 2rem;font-family:'Nunito',sans-serif;font-size:.82rem;width:160px;outline:none;"/>
         </div>
         <button class="btn btn-outline btn-sm" onclick="exportMarksCSV('${esc(cid)}')"><i class="fas fa-download"></i> CSV</button>
-        ${isManager ? `<button class="btn btn-outline btn-sm" onclick="manageSubjects('${esc(cid)}')"><i class="fas fa-book"></i> Edit Subjects</button>` : ""}
-        ${isManager ? `<button class="btn btn-outline btn-sm" onclick="openReorderStudents('${esc(cid)}')"><i class="fas fa-arrows-alt-v"></i> Student Order</button>` : ""}
         <button class="btn btn-warning btn-sm" onclick="showSummary('${esc(cid)}')"><i class="fas fa-chart-bar"></i> Summary & Print</button>
       </div>
     </div>
@@ -1177,7 +1163,7 @@ function renderTable(cid) {
       <span style="font-size:.8rem;color:var(--danger);"><i class="fas fa-triangle-exclamation"></i>
         Your assigned subject "<strong>${esc(currentUser.subject)}</strong>" isn't in ${esc(g.name)}'s subject list
         (${g.subjects.map(s=>esc(s)).join(", ") || "none set"}), so no column here is editable for you yet.
-        Ask the principal to either add "${esc(currentUser.subject)}" via <strong>Edit Subjects</strong> for this class,
+        Ask the principal to check that "${esc(currentUser.subject)}" is set for this class,
         or fix the subject name on your account in Teacher Management so it matches exactly.
       </span>
     </div>` : ""}
@@ -1332,342 +1318,6 @@ function computeRanks(cid) {
     el.textContent = rank===1?"🥇 1":rank===2?"🥈 2":rank===3?"🥉 3":rank;
     el.className = `rank-num rank-${rank<=3?rank:""}`;
   });
-}
-
-// ════════════════════════════════════════════════════════════════
-//  MANAGE SUBJECTS MODAL
-// ════════════════════════════════════════════════════════════════
-function manageSubjects(cid) {
-  const g = GRADES[cid];
-  const overlay = document.createElement("div");
-  overlay.className = "modal-overlay";
-  overlay.innerHTML = `
-    <div class="glass modal">
-      <div class="modal-header">
-        <h3><i class="fas fa-book" style="color:var(--cyan);margin-right:.5rem;"></i>Edit Subjects — ${g.name}</h3>
-        <button class="modal-close" onclick="this.closest('.modal-overlay').remove()"><i class="fas fa-times"></i></button>
-      </div>
-      <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:1rem;">One subject per line. Changes apply immediately.</p>
-      <textarea id="subj-ta" class="form-control" rows="12" style="resize:vertical;line-height:1.9;">${g.subjects.join("\n")}</textarea>
-      <div class="modal-footer">
-        <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
-        <button class="btn btn-primary" onclick="saveSubjects('${esc(cid)}')"><i class="fas fa-save"></i> Save Subjects</button>
-      </div>
-    </div>`;
-  overlay.addEventListener("click", e => { if (e.target===overlay) overlay.remove(); });
-  document.getElementById("modal-container").appendChild(overlay);
-  setTimeout(() => document.getElementById("subj-ta")?.focus(), 100);
-}
-async function saveSubjects(cid) {
-  const ta = document.getElementById("subj-ta");
-  const subs = ta.value.split("\n").map(s=>s.trim()).filter(Boolean);
-  if (!subs.length) { toast("Please enter at least one subject","warning"); return; }
-  try {
-    await saveSubjectsForClass(cid, subs);
-    await loadMarks(cid);
-    document.querySelector(".modal-overlay")?.remove();
-    renderTable(cid);
-    showStatus("✅ Subjects updated!", "ok");
-  } catch(e) {
-    toast("Failed to save subjects: " + e.message, "error");
-  }
-}
-
-// ════════════════════════════════════════════════════════════════
-//  MANAGE CLASSES (Principal only) — adds to Firestore "classes"
-//  New classes instantly appear in the Teacher Management dropdown too.
-// ════════════════════════════════════════════════════════════════
-function slugifyClassName(name) {
-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"") || ("class_" + Date.now());
-}
-
-function openManageClasses() {
-  if (!currentUser || currentUser.role !== "principal") return;
-  const overlay = document.createElement("div");
-  overlay.className = "modal-overlay";
-  const rows = Object.keys(CLASS_MAP).sort().map(cid => {
-    const c = CLASS_MAP[cid];
-    const subCount = Array.isArray(c.subjects) && c.subjects.length ? c.subjects.length : (defaultSubjects(cid).length);
-    return `<div class="glass" style="padding:.6rem .9rem;display:flex;align-items:center;justify-content:between;gap:.6rem;margin-bottom:.5rem;border-radius:10px;">
-      <div style="flex:1;"><strong style="font-size:.88rem;">${c.name||cid}</strong>
-        <div style="font-size:.72rem;color:var(--text-muted);">${subCount} subjects · ${GRADES[cid]?.students.length||0} students</div>
-      </div>
-      <button class="btn btn-outline btn-sm" onclick="this.closest('.modal-overlay').remove(); manageSubjects('${esc(cid)}')"><i class="fas fa-book"></i> Subjects</button>
-    </div>`;
-  }).join("") || `<p style="color:var(--text-muted);font-size:.85rem;">No classes yet. Add your first class below.</p>`;
-
-  overlay.innerHTML = `
-    <div class="glass modal">
-      <div class="modal-header">
-        <h3><i class="fas fa-school" style="color:var(--sky);margin-right:.5rem;"></i>Manage Classes</h3>
-        <button class="modal-close" onclick="this.closest('.modal-overlay').remove()"><i class="fas fa-times"></i></button>
-      </div>
-      <div style="max-height:280px;overflow-y:auto;margin-bottom:1rem;">${rows}</div>
-      <div class="input-group">
-        <label><i class="fas fa-plus"></i> New Class Name</label>
-        <input type="text" id="new-class-name" class="form-control" placeholder="e.g. Grade 10 B"/>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Close</button>
-        <button class="btn btn-primary" onclick="addNewClass()"><i class="fas fa-save"></i> Add Class</button>
-      </div>
-    </div>`;
-  overlay.addEventListener("click", e => { if (e.target===overlay) overlay.remove(); });
-  document.getElementById("modal-container").appendChild(overlay);
-  setTimeout(() => document.getElementById("new-class-name")?.focus(), 100);
-}
-
-async function addNewClass() {
-  const nameInput = document.getElementById("new-class-name");
-  const name = nameInput.value.trim();
-  if (!name) { toast("Please enter a class name", "warning"); return; }
-  const cid = slugifyClassName(name);
-  try {
-    const { db, doc, setDoc, getDoc } = window.FB;
-    const existing = await getDoc(doc(db, "classes", cid));
-    if (existing.exists()) { toast("A class with this name already exists", "error"); return; }
-    await setDoc(doc(db, "classes", cid), { name, subjects: defaultSubjects(cid) });
-    toast("Class added: " + name, "success");
-    document.querySelector(".modal-overlay")?.remove();
-    await initMarks();
-  } catch(e) {
-    toast("Failed to add class: " + e.message, "error");
-  }
-}
-
-// ════════════════════════════════════════════════════════════════
-//  STUDENT ORDER (Principal only) — updates registerOrder in Firestore
-// ════════════════════════════════════════════════════════════════
-let reorderCid = null;
-let reorderList = [];
-
-function canManageOrder(cid) {
-  if (!currentUser) return false;
-  if (currentUser.role === "principal") return true;
-  if (cid) return isClassTeacherOf(cid);
-  return Object.keys(GRADES).some(c => isClassTeacherOf(c));
-}
-
-function openReorderStudents(cidPreset) {
-  if (!canManageOrder(cidPreset)) { toast("You don't have permission to manage student order for this class", "error"); return; }
-  const classIds = currentUser.role === "principal"
-    ? Object.keys(GRADES).sort((a,b) => gradeNameCompare(GRADES[a].name, GRADES[b].name))
-    : Object.keys(GRADES).filter(cid => isClassTeacherOf(cid)).sort((a,b) => gradeNameCompare(GRADES[a].name, GRADES[b].name));
-  if (!classIds.length) { toast("No classes available yet", "warning"); return; }
-  reorderCid = (cidPreset && classIds.includes(cidPreset)) ? cidPreset : classIds[0];
-  const overlay = document.createElement("div");
-  overlay.className = "modal-overlay";
-  overlay.id = "reorder-overlay";
-  overlay.innerHTML = `
-    <div class="glass modal" style="max-width:480px;">
-      <div class="modal-header">
-        <h3><i class="fas fa-arrows-alt-v" style="color:var(--sky);margin-right:.5rem;"></i>Student Order</h3>
-        <button class="modal-close" onclick="this.closest('.modal-overlay').remove()"><i class="fas fa-times"></i></button>
-      </div>
-      ${classIds.length > 1 ? `
-      <div class="input-group">
-        <label>Class</label>
-        <select id="reorder-class-select" class="form-control" onchange="switchReorderClass(this.value)">
-          ${classIds.map(cid => `<option value="${cid}" ${cid===reorderCid?"selected":""}>${GRADES[cid].name}</option>`).join("")}
-        </select>
-      </div>` : ""}
-      <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:.6rem;"><i class="fas fa-info-circle"></i> Boys and Girls are ordered separately. Use the up/down arrows any time, or auto-align by index number. Order changes apply only to <strong>${esc(currentPeriod?.year || BASE_YEAR)}</strong> — other years keep their own order.</p>
-      <div class="flex gap-2" style="margin-bottom:.7rem;flex-wrap:wrap;">
-        <button class="btn btn-outline btn-sm" onclick="autoAlignThisClass()"><i class="fas fa-sort-numeric-down"></i> Auto-Align by Index (This Class)</button>
-        ${currentUser.role === "principal" ? `<button class="btn btn-outline btn-sm" onclick="autoAlignAllClasses()"><i class="fas fa-magic"></i> Auto-Align All Classes</button>` : ""}
-      </div>
-      <div id="reorder-list" style="max-height:320px;overflow-y:auto;margin-bottom:.9rem;"></div>
-      <div class="glass" style="padding:.7rem .8rem;border-radius:10px;margin-bottom:.5rem;">
-        <label style="font-size:.75rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:.5rem;"><i class="fas fa-user-plus"></i> Add Student</label>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-          <input type="text" id="new-student-index" class="form-control" placeholder="Index No." style="max-width:110px;"/>
-          <input type="text" id="new-student-name" class="form-control" placeholder="Student Name" style="flex:1;min-width:140px;"/>
-          <button class="btn btn-primary btn-sm" onclick="addStudentToClass()"><i class="fas fa-plus"></i> Add</button>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
-        <button class="btn btn-primary" onclick="saveReorder()"><i class="fas fa-save"></i> Save Order</button>
-      </div>
-    </div>`;
-  overlay.addEventListener("click", e => { if (e.target===overlay) overlay.remove(); });
-  document.getElementById("modal-container").appendChild(overlay);
-  initReorderList();
-}
-
-function switchReorderClass(cid) {
-  if (!canManageOrder(cid)) return;
-  reorderCid = cid;
-  initReorderList();
-}
-
-// Loads the working copy of the student list for the current class.
-// Only called when the modal opens or the class changes — NOT on every render,
-// so in-progress moves/edits aren't clobbered.
-function initReorderList() {
-  reorderList = [...(GRADES[reorderCid]?.students || [])];
-  renderReorderList();
-}
-
-function genderKey(s) { return s.gender === "Male" ? "M" : (s.gender ? "F" : "U"); }
-
-function groupByGender(list) {
-  const boys  = list.filter(s => genderKey(s) === "M");
-  const girls = list.filter(s => genderKey(s) === "F");
-  const rest  = list.filter(s => genderKey(s) === "U");
-  const groups = [];
-  if (boys.length)  groups.push({ label: "👦 Boys",  items: boys });
-  if (girls.length) groups.push({ label: "👧 Girls", items: girls });
-  if (rest.length)  groups.push({ label: (boys.length||girls.length) ? "Other" : "", items: rest });
-  return groups;
-}
-
-function sortByIndexNo(arr) {
-  return [...arr].sort((a, b) => {
-    const an = parseFloat(a.indexNo), bn = parseFloat(b.indexNo);
-    const aValid = !isNaN(an), bValid = !isNaN(bn);
-    if (aValid && bValid) return an - bn;
-    if (aValid) return -1;
-    if (bValid) return 1;
-    return String(a.indexNo||"").localeCompare(String(b.indexNo||""));
-  });
-}
-
-// Re-orders a student list: Boys and Girls kept as separate blocks,
-// each block sorted internally by index number ascending.
-function autoAlignList(list) {
-  const groups = groupByGender(list);
-  const out = [];
-  groups.forEach(g => out.push(...sortByIndexNo(g.items)));
-  return out;
-}
-
-function autoAlignThisClass() {
-  reorderList = autoAlignList(reorderList);
-  renderReorderList();
-  toast("Aligned by index number (Boys/Girls kept separate) — click Save Order to apply", "info");
-}
-
-async function autoAlignAllClasses() {
-  if (!currentUser || currentUser.role !== "principal") return;
-  if (!confirm("Auto-align every class by index number (Boys/Girls kept separate) and save immediately?")) return;
-  try {
-    const { db, doc, updateDoc } = window.FB;
-    const writes = [];
-    const roField = "registerOrder_" + (currentPeriod?.year || BASE_YEAR);
-    Object.keys(GRADES).forEach(cid => {
-      const aligned = autoAlignList(GRADES[cid].students || []);
-      GRADES[cid].students = aligned;
-      aligned.forEach((s, i) => writes.push(updateDoc(doc(db, "students", s.id), { [roField]: i })));
-    });
-    await Promise.all(writes);
-    if (reorderCid) reorderList = [...(GRADES[reorderCid].students || [])];
-    renderReorderList();
-    toast("All classes aligned by index number", "success");
-    if (currentGrade) renderTable(currentGrade);
-  } catch(e) {
-    toast("Failed to auto-align: " + e.message, "error");
-  }
-}
-
-// Renders from the current in-memory reorderList — does NOT reload from
-// GRADES, so moves/adds/removes made in this session are preserved.
-function renderReorderList() {
-  const el = document.getElementById("reorder-list");
-  if (!el) return;
-  if (!reorderList.length) {
-    el.innerHTML = `<p style="color:var(--text-muted);font-size:.85rem;">No students in this class.</p>`;
-    return;
-  }
-  const groups = groupByGender(reorderList);
-  let html = "";
-  groups.forEach(grp => {
-    if (grp.label) html += `<div style="font-size:.7rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;padding:.4rem .2rem .3rem;">${grp.label}</div>`;
-    grp.items.forEach((s, gi) => {
-      const globalIndex = reorderList.indexOf(s);
-      html += `
-      <div class="glass" style="display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;margin-bottom:.4rem;border-radius:8px;">
-        <span style="color:var(--text-muted);font-size:.78rem;width:56px;">${s.indexNo||"—"}</span>
-        <span style="flex:1;font-size:.85rem;">${s.name||"—"}</span>
-        <button class="btn btn-outline btn-sm" style="padding:.25rem .55rem;" onclick="moveStudent(${globalIndex},-1)" ${gi===0?"disabled":""}><i class="fas fa-chevron-up"></i></button>
-        <button class="btn btn-outline btn-sm" style="padding:.25rem .55rem;" onclick="moveStudent(${globalIndex},1)" ${gi===grp.items.length-1?"disabled":""}><i class="fas fa-chevron-down"></i></button>
-        <button class="btn btn-danger btn-sm" style="padding:.25rem .55rem;" title="Remove student" onclick="removeStudentFromClass('${esc(s.id)}','${esc(s.name||"")}')"><i class="fas fa-trash"></i></button>
-      </div>`;
-    });
-  });
-  el.innerHTML = html;
-}
-
-async function addStudentToClass() {
-  if (!reorderCid || !canManageOrder(reorderCid)) return;
-  const idxInput = document.getElementById("new-student-index");
-  const nameInput = document.getElementById("new-student-name");
-  const indexNo = idxInput.value.trim();
-  const name = nameInput.value.trim();
-  if (!name) { toast("Please enter the student's name", "warning"); return; }
-  try {
-    const { db, collection, doc, setDoc, serverTimestamp } = window.FB;
-    const newRef = doc(collection(db, "students"));
-    const registerOrder = reorderList.length;
-    const year = Number(currentPeriod?.year || BASE_YEAR);
-    const roField = "registerOrder_" + year;
-    await setDoc(newRef, {
-      name, indexNo, classId: reorderCid, registerOrder, baseYear: year,
-      [roField]: registerOrder,
-      createdAt: serverTimestamp ? serverTimestamp() : new Date()
-    });
-    const newStudent = { id: newRef.id, name, indexNo, classId: reorderCid, registerOrder, baseYear: year, [roField]: registerOrder };
-    reorderList.push(newStudent);
-    GRADES[reorderCid].students = [...reorderList];
-    idxInput.value = ""; nameInput.value = "";
-    renderReorderList();
-    toast("Student added: " + name, "success");
-    if (currentGrade === reorderCid) renderTable(reorderCid);
-  } catch(e) {
-    toast("Failed to add student: " + e.message, "error");
-  }
-}
-
-async function removeStudentFromClass(sid, name) {
-  if (!canManageOrder(reorderCid)) return;
-  if (!confirm(`Remove ${name || "this student"}? This cannot be undone.`)) return;
-  try {
-    const { db, doc, deleteDoc } = window.FB;
-    await deleteDoc(doc(db, "students", sid));
-    reorderList = reorderList.filter(s => s.id !== sid);
-    GRADES[reorderCid].students = [...reorderList];
-    renderReorderList();
-    toast(`Removed ${name || "student"}`, "success");
-    if (currentGrade === reorderCid) renderTable(reorderCid);
-  } catch(e) {
-    toast("Failed to remove student: " + e.message, "error");
-  }
-}
-
-// Swaps a student with its neighbour, but only within the same
-// gender group so Boys/Girls blocks never mix.
-function moveStudent(index, dir) {
-  const target = index + dir;
-  if (target < 0 || target >= reorderList.length) return;
-  const a = reorderList[index], b = reorderList[target];
-  if (genderKey(a) !== genderKey(b)) return;
-  [reorderList[index], reorderList[target]] = [b, a];
-  renderReorderList();
-}
-
-async function saveReorder() {
-  if (!canManageOrder(reorderCid)) return;
-  try {
-    const { db, doc, updateDoc } = window.FB;
-    const roField = "registerOrder_" + (currentPeriod?.year || BASE_YEAR);
-    await Promise.all(reorderList.map((s, i) => updateDoc(doc(db, "students", s.id), { [roField]: i })));
-    GRADES[reorderCid].students = reorderList;
-    toast("Student order saved", "success");
-    document.getElementById("reorder-overlay")?.remove();
-    if (currentGrade === reorderCid) renderTable(reorderCid);
-  } catch(e) {
-    toast("Failed to save order: " + e.message, "error");
-  }
 }
 
 // ════════════════════════════════════════════════════════════════
