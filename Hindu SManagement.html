@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Hindu SManagement – B/Hindu College Welimada</title>
+<link rel="icon" href="Ai%20Assitant/school-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{
+  --primary:#0b4f9c; --primary-2:#1673d9; --accent:#20a05a; --gold:#f59e0b; --danger:#e11d48; --violet:#7c3aed;
+  --bg:#eef4fc; --bg2:#f7fbff; --card:rgba(255,255,255,.82); --card-solid:#fff; --ink:#10213a; --muted:#63738a;
+  --line:rgba(17,52,91,.11); --shadow:0 14px 40px rgba(24,55,95,.12); --side:#0a2a52; --side-ink:#d8e6fb;
+  --input:#fff; --radius:18px; --sw:262px; --sw-c:74px;
+}
+[data-theme="dark"]{
+  --bg:#08121f; --bg2:#0b1829; --card:rgba(20,36,60,.78); --card-solid:#12233b; --ink:#e8f0fc; --muted:#8fa4c2;
+  --line:rgba(160,190,230,.14); --shadow:0 14px 40px rgba(0,0,0,.45); --side:#050d19; --side-ink:#b9cbe6; --input:#0f1e33;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 8% 8%,rgba(22,115,217,.14),transparent 30%),radial-gradient(circle at 92% 18%,rgba(32,160,90,.12),transparent 26%),linear-gradient(145deg,var(--bg2),var(--bg));
+  background-attachment:fixed;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;margin:0}
+button,input,select,textarea{font-family:inherit;font-size:.92rem}
+.hidden{display:none!important}
+a{color:var(--primary-2)}
+/* ---------- LOGIN ---------- */
+#login-page,#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:1.2rem;z-index:50}
+#login-page{background:linear-gradient(135deg,#072a57,#0b4f9c 55%,#1673d9);overflow:auto}
+#login-page::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.14),transparent 35%),radial-gradient(circle at 85% 80%,rgba(32,160,90,.28),transparent 35%)}
+.login-card{position:relative;width:min(420px,100%);background:rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.28);border-radius:26px;padding:2rem 1.8rem;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:center;animation:rise .6s ease}
+.login-card img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.login-card h1{font-size:1.45rem;margin:.7rem 0 .1rem}.login-card h1 span{color:#ffd166}
+.login-card p.sub{margin:0 0 1.2rem;color:#cfe0fa;font-size:.88rem}
+.login-card label{display:block;text-align:left;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#cfe0fa;margin:.8rem 0 .3rem}
+.login-card input{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;outline:none}
+.login-card input::placeholder{color:#b9cdea}.login-card input:focus{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.25)}
+.pw-wrap{position:relative}.pw-wrap button{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;color:#cfe0fa;cursor:pointer;padding:.4rem}
+.login-btn{margin-top:1.2rem;width:100%;padding:.9rem;border:0;border-radius:12px;background:linear-gradient(135deg,#ffd166,#f59e0b);color:#3a2600;font-weight:800;cursor:pointer;font-size:1rem;transition:.2s}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(245,158,11,.4)}.login-btn:disabled{opacity:.7;cursor:wait}
+.login-err{margin-top:.9rem;background:rgba(225,29,72,.22);border:1px solid rgba(255,120,140,.5);padding:.6rem .8rem;border-radius:10px;font-size:.85rem;display:none}
+.back-link{display:inline-block;margin-top:1rem;color:#cfe0fa;font-size:.82rem;text-decoration:none}
+#boot{background:var(--bg);flex-direction:column;gap:1rem;z-index:60}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--primary-2);animation:spin .9s linear infinite}
+.spinner.sm{width:22px;height:22px;border-width:3px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* ---------- SHELL ---------- */
+#app{display:flex;min-height:100vh}
+#sidebar{position:fixed;inset:0 auto 0 0;width:var(--sw);background:linear-gradient(180deg,var(--side),#0b3768);color:var(--side-ink);display:flex;flex-direction:column;z-index:40;transition:width .25s,transform .25s;overflow:hidden}
+.brand{display:flex;align-items:center;gap:.7rem;padding:1.1rem 1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand img{width:40px;height:40px;object-fit:contain;flex:none}
+.brand b{display:block;font-family:Poppins;font-size:1rem;color:#fff;line-height:1.1}.brand b span{color:#ffd166}.brand small{font-size:.68rem;opacity:.7}
+.nav{flex:1;overflow-y:auto;padding:.7rem .6rem}
+.nav h5{margin:.9rem .6rem .3rem;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.5;font-weight:800}
+.nav a{display:flex;align-items:center;gap:.8rem;padding:.7rem .8rem;border-radius:12px;color:inherit;text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap;transition:.18s;margin-bottom:2px}
+.nav a i{width:20px;text-align:center;flex:none}
+.nav a:hover{background:rgba(255,255,255,.09)}.nav a.active{background:linear-gradient(135deg,var(--primary-2),#0e5fc2);color:#fff;box-shadow:0 8px 20px rgba(22,115,217,.4)}
+.side-foot{padding:.8rem;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:.5rem}
+.side-foot a,.side-foot button{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:12px;border:0;background:rgba(255,255,255,.07);color:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:.88rem;white-space:nowrap}
+.side-foot a:hover,.side-foot button:hover{background:rgba(255,255,255,.14)}
+#main{flex:1;margin-left:var(--sw);min-width:0;transition:margin .25s}
+body.collapsed #sidebar{width:var(--sw-c)}body.collapsed #main{margin-left:var(--sw-c)}
+body.collapsed .brand div,body.collapsed .nav a span,body.collapsed .nav h5,body.collapsed .side-foot span{display:none}
+body.collapsed .nav a,body.collapsed .side-foot a,body.collapsed .side-foot button{justify-content:center}
+#topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.8rem;padding:.75rem 1.2rem;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card-solid);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon-btn:hover{border-color:var(--primary-2);color:var(--primary-2)}
+.gsearch{position:relative;flex:1;max-width:520px}
+.gsearch input{width:100%;padding:.65rem 1rem .65rem 2.4rem;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);outline:none}
+.gsearch input:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(22,115,217,.15)}
+.gsearch>i{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+#gresults{position:absolute;top:110%;left:0;right:0;background:var(--card-solid);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:380px;overflow:auto;display:none;z-index:50}
+#gresults .r{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;cursor:pointer;border-bottom:1px solid var(--line)}
+#gresults .r:hover,#gresults .r.sel{background:rgba(22,115,217,.1)}#gresults .r:last-child{border:0}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+select.sel{padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--ink);cursor:pointer}
+.userchip{display:flex;align-items:center;gap:.6rem;padding:.3rem .8rem .3rem .3rem;border:1px solid var(--line);border-radius:30px;background:var(--card-solid)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary-2),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden;font-size:.85rem}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.userchip div{line-height:1.15}.userchip b{font-size:.82rem;display:block}.userchip small{font-size:.68rem;color:var(--muted)}
+#view{padding:1.4rem;max-width:1500px;margin:0 auto;animation:fade .35s}
+.page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1.2rem}
+.page-head h2{font-size:1.5rem}.page-head p{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+/* ---------- COMPONENTS ---------- */
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem}
+.card h3{font-size:1.02rem;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.grid{display:grid;gap:1rem}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.stat{position:relative;overflow:hidden;color:#fff;border:0;display:flex;align-items:center;gap:1rem;transition:.25s}
+.stat:hover{transform:translateY(-4px)}.stat i{font-size:1.7rem;opacity:.95;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.stat b{font-family:Poppins;font-size:1.9rem;display:block;line-height:1}.stat span{font-size:.82rem;opacity:.92;font-weight:700}
+.s-blue{background:linear-gradient(135deg,#0b4f9c,#1e88e5)}.s-green{background:linear-gradient(135deg,#0f8a4b,#2fc26f)}.s-pink{background:linear-gradient(135deg,#c2185b,#f06292)}.s-violet{background:linear-gradient(135deg,#5b21b6,#8b5cf6)}.s-gold{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.62rem 1rem;border-radius:11px;border:1px solid var(--line);background:var(--card-solid);color:var(--ink);font-weight:800;cursor:pointer;transition:.18s;text-decoration:none}
+.btn:hover{border-color:var(--primary-2);color:var(--primary-2);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--primary-2),var(--primary));color:#fff;border:0}.btn.primary:hover{color:#fff;box-shadow:0 8px 20px rgba(22,115,217,.38)}
+.btn.green{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:0}.btn.green:hover{color:#fff}
+.btn.danger{background:linear-gradient(135deg,#be123c,#e11d48);color:#fff;border:0}.btn.danger:hover{color:#fff}
+.btn.sm{padding:.4rem .7rem;font-size:.8rem;border-radius:9px}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.filters input,.filters select,.field input,.field select,.field textarea{padding:.62rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--ink);outline:none;min-width:0}
+.filters input:focus,.filters select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(22,115,217,.15)}
+.filters input[type=search]{flex:1;min-width:200px}
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card-solid)}
+th{padding:.75rem .8rem;text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgba(22,115,217,.07);white-space:nowrap;position:sticky;top:0}
+td{padding:.65rem .8rem;border-top:1px solid var(--line);font-size:.88rem;vertical-align:middle}
+tbody tr:hover{background:rgba(22,115,217,.05)}
+.sname{display:flex;align-items:center;gap:.65rem;min-width:200px}.sname b{display:block;font-size:.9rem}.sname small{color:var(--muted)}
+.badge{display:inline-block;padding:.2rem .6rem;border-radius:20px;font-size:.72rem;font-weight:800}
+.b-m{background:rgba(14,165,233,.15);color:#0284c7}.b-f{background:rgba(236,72,153,.15);color:#db2777}.b-c{background:rgba(22,115,217,.12);color:var(--primary-2)}.b-g{background:rgba(32,160,90,.15);color:#15803d}.b-r{background:rgba(225,29,72,.14);color:#be123c}.b-y{background:rgba(245,158,11,.18);color:#b45309}
+.pager{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-top:.9rem;color:var(--muted);font-size:.85rem}
+.empty{text-align:center;padding:2.6rem 1rem;color:var(--muted)}.empty i{font-size:2.2rem;opacity:.5;display:block;margin-bottom:.6rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem}.field{display:flex;flex-direction:column;gap:.3rem}.field label{font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.field .hint{font-size:.74rem;color:var(--muted)}.field.full{grid-column:1/-1}
+.field input[readonly]{opacity:.75}.req{color:var(--danger)}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(5,15,30,.6);backdrop-filter:blur(4px);z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;animation:fade .2s}
+.modal{background:var(--card-solid);border:1px solid var(--line);border-radius:22px;width:min(720px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:rise .3s}
+.modal.sm{width:min(440px,100%)}.modal header{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card-solid);z-index:2}
+.modal header h3{font-size:1.1rem}.modal .body{padding:1.3rem}.modal footer{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.3rem;border-top:1px solid var(--line);flex-wrap:wrap}
+/* toasts */
+#toasts{position:fixed;right:1rem;bottom:1rem;z-index:200;display:flex;flex-direction:column;gap:.6rem;max-width:min(380px,calc(100vw - 2rem))}
+.toast{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem 1rem;border-radius:14px;background:var(--card-solid);border:1px solid var(--line);border-left:5px solid var(--primary-2);box-shadow:var(--shadow);animation:rise .3s;font-size:.88rem;font-weight:700}
+.toast.success{border-left-color:#16a34a}.toast.error{border-left-color:#e11d48}.toast.warn{border-left-color:#f59e0b}
+/* profile */
+.pro-hero{display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap;color:#fff;border:0;background:linear-gradient(135deg,#072a57,#0b4f9c 60%,#1673d9);position:relative;overflow:hidden}
+.pro-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.photo{width:112px;height:112px;border-radius:24px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800;overflow:hidden;border:3px solid rgba(255,255,255,.5);flex:none;font-family:Poppins}
+.photo img{width:100%;height:100%;object-fit:cover}
+.pro-hero h2{font-size:1.5rem}.pro-hero .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.pro-hero .badge{background:rgba(255,255,255,.2);color:#fff}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}.tab{padding:.55rem 1rem;border-radius:11px;border:1px solid var(--line);background:var(--card-solid);cursor:pointer;font-weight:800;color:var(--muted)}.tab.active{background:var(--primary-2);color:#fff;border-color:transparent}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}.kv div{padding:.7rem .9rem;border-radius:12px;background:rgba(22,115,217,.06);border:1px solid var(--line)}.kv small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800}.kv b{font-size:.95rem;word-break:break-word}
+.sc{display:inline-block;min-width:38px;text-align:center;padding:.18rem .5rem;border-radius:8px;font-weight:800;font-size:.82rem}
+.sc-a{background:rgba(22,163,74,.18);color:#15803d}.sc-b{background:rgba(14,165,233,.18);color:#0369a1}.sc-c{background:rgba(245,158,11,.2);color:#b45309}.sc-s{background:rgba(249,115,22,.2);color:#c2410c}.sc-w{background:rgba(225,29,72,.16);color:#be123c}.sc-ab{background:rgba(124,58,237,.18);color:#6d28d9}.sc-na{color:var(--muted)}
+.chart-box{position:relative;height:290px}
+.timeline{display:flex;flex-direction:column;gap:.7rem}.timeline .t{display:flex;gap:.8rem;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(22,115,217,.04)}.timeline .t i{color:var(--primary-2);margin-top:.15rem}.timeline small{color:var(--muted)}
+/* order list */
+.olist{display:flex;flex-direction:column;gap:.4rem}.orow{display:flex;align-items:center;gap:.7rem;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--line);background:var(--card-solid);cursor:grab;transition:.15s}
+.orow.drag{opacity:.4}.orow.over{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(22,115,217,.2)}.orow .no{width:30px;font-weight:800;color:var(--muted);text-align:center}.orow .grip{color:var(--muted)}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:1.6rem;text-align:center;color:var(--muted)}
+.note{padding:.8rem 1rem;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);font-size:.86rem}
+.note.info{background:rgba(22,115,217,.08);border-color:rgba(22,115,217,.3)}
+.cls-card{cursor:pointer;transition:.2s}.cls-card:hover{transform:translateY(-4px);border-color:var(--primary-2)}
+.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:.5rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--accent));border-radius:6px}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35;display:none}
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);width:var(--sw)!important}body.mob-open #sidebar{transform:none}body.mob-open #scrim{display:block}
+  #main,body.collapsed #main{margin-left:0}body.collapsed .brand div,body.collapsed .nav a span,body.collapsed .nav h5,body.collapsed .side-foot span{display:initial}
+  .userchip div{display:none}.userchip{padding:.3rem}#view{padding:1rem}.g2{grid-template-columns:1fr}
+}
+@media(max-width:560px){.top-right select.sel{max-width:92px}#topbar{padding:.6rem .7rem;gap:.5rem}.page-head h2{font-size:1.25rem}.pro-hero{padding:1rem}.photo{width:84px;height:84px;font-size:2rem}}
+@media print{
+  body{background:#fff!important;color:#000}#sidebar,#topbar,#toasts,.no-print,.tabs,#scrim{display:none!important}#main{margin:0!important}#view{padding:0}
+  .card{box-shadow:none;border:1px solid #bbb;background:#fff;backdrop-filter:none}.pro-hero{background:#0b4f9c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tabpane{display:block!important}.chart-box{height:240px}
+}
+</style>
+</head>
+<body>
+<div id="boot"><div class="spinner"></div><div style="font-weight:800;color:var(--muted)">Starting Hindu SManagement…</div></div>
+
+<!-- LOGIN -->
+<div id="login-page" class="hidden">
+  <form class="login-card" id="login-form" novalidate autocomplete="on">
+    <img src="Ai%20Assitant/school-logo.png" alt="B/Hindu College Welimada logo">
+    <h1>Hindu <span>S</span>Management</h1>
+    <p class="sub">B/Hindu College Welimada · Student Management System</p>
+    <label for="lu">Username</label>
+    <input id="lu" name="username" type="text" autocomplete="username" placeholder="Enter your username" autocapitalize="off" spellcheck="false">
+    <label for="lp">Password</label>
+    <div class="pw-wrap"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" id="lp-eye" aria-label="Show or hide password"><i class="fas fa-eye"></i></button></div>
+    <button class="login-btn" id="login-btn" type="submit"><i class="fas fa-right-to-bracket"></i> Sign In</button>
+    <div class="login-err" id="login-err"></div>
+    <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to portal</a>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="brand"><img src="Ai%20Assitant/school-logo.png" alt=""><div><b>Hindu <span>S</span>Management</b><small>B/Hindu College Welimada</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <a href="index.html"><i class="fas fa-house"></i><span>Portal Home</span></a>
+      <button id="btn-logout"><i class="fas fa-right-from-bracket"></i><span>Log out</span></button>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+  <div id="main">
+    <header id="topbar">
+      <button class="icon-btn" id="btn-menu" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+      <div class="gsearch"><i class="fas fa-magnifying-glass"></i>
+        <input id="gsearch" type="search" placeholder="Search name, admission no., class, student ID…" autocomplete="off">
+        <div id="gresults"></div></div>
+      <div class="top-right">
+        <select class="sel" id="year-sel" title="School year" aria-label="School year"></select>
+        <button class="icon-btn" id="btn-theme" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <div class="userchip"><div class="avatar" id="u-av">U</div><div><b id="u-name">User</b><small id="u-role">Role</small></div></div>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="toasts"></div>
+<div id="modal-root"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, query, where, orderBy, limit,
+         writeBatch, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, setPersistence, browserSessionPersistence, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+         from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* ================= FIREBASE (same project as Schedule / Attendance / Teacher Management) ================= */
+const firebaseConfig = {
+  apiKey:"AIzaSyBh5PYhost31YBNWmr4G3sVCPxcaD2yNEY", authDomain:"whc-full-data.firebaseapp.com", projectId:"whc-full-data",
+  storageBucket:"whc-full-data.firebasestorage.app", messagingSenderId:"600680727409", appId:"1:600680727409:web:ffedf16d56098282bfecd0"
+};
+const app = initializeApp(firebaseConfig), db = getFirestore(app), auth = getAuth(app);
+const ADMIN_USERNAME="WHC@Admin", ADMIN_EMAIL="whc.admin@hinducollege.lk";
+const C = { staff:"whc_staff", classes:"classes", students:"students", marks:"whc_marks",
+            archive:"students_archive", locks:"student_index", audit:"sm_audit" };
+const BASE_YEAR = 2026, YEARS = [2026,2027,2028,2029,2030];
+const persistReady = setPersistence(auth, browserSessionPersistence).catch(()=>{});
+const firstAuth = () => new Promise(r => { const u = onAuthStateChanged(auth, x => { u(); r(x); }); });
+async function ensureAuth(){ await persistReady; if(auth.currentUser) return auth.currentUser; const e = await firstAuth(); if(e) return e; return (await signInAnonymously(auth)).user; }
+const isRealAdminAccount = () => !!auth.currentUser && auth.currentUser.email === ADMIN_EMAIL;
+
+/* ================= UTIL ================= */
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = v => String(v==null?"":v).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = n => String(n||"?").replace(/[^A-Za-z\u0B80-\u0BFF\u0D80-\u0DFF ]/g,"").trim().split(/\s+/).slice(-2).map(w=>w[0]).join("").toUpperCase()||"?";
+const tsMs = t => !t ? 0 : typeof t.toMillis==="function" ? t.toMillis() : t.seconds ? t.seconds*1000 : (t instanceof Date ? t.getTime() : Date.parse(t)||0);
+const fmtDate = d => { if(!d) return "—"; const x = new Date(d); return isNaN(x) ? "—" : x.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}); };
+const fmtTs = t => { const m = tsMs(t); return m ? new Date(m).toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "—"; };
+const calcAge = dob => { if(!dob) return null; const b=new Date(dob); if(isNaN(b)) return null; const n=new Date(); let a=n.getFullYear()-b.getFullYear(); const m=n.getMonth()-b.getMonth(); if(m<0||(m===0&&n.getDate()<b.getDate())) a--; return a>=0?a:null; };
+const normIdx = v => String(v||"").trim().replace(/\s+/g," ").toUpperCase();
+const lockId = v => encodeURIComponent(normIdx(v));
+const termLabel = t => ({1:"1st Term",2:"2nd Term",3:"3rd Term"})[Number(t)]||("Term "+t);
+const chunk = (a,n)=>{ const o=[]; for(let i=0;i<a.length;i+=n) o.push(a.slice(i,i+n)); return o; };
+function toast(msg,type="success"){ const el=document.createElement("div"); el.className="toast "+type;
+  el.innerHTML=`<i class="fas ${type==="success"?"fa-circle-check":type==="error"?"fa-circle-xmark":"fa-triangle-exclamation"}"></i><span>${esc(msg)}</span>`;
+  $("#toasts").appendChild(el); setTimeout(()=>{el.style.opacity="0";el.style.transition=".3s";setTimeout(()=>el.remove(),300);},type==="error"?5200:3200); }
+function modal({title,body,footer="",size="",onMount}){
+  return new Promise(resolve=>{
+    const o=document.createElement("div"); o.className="overlay";
+    o.innerHTML=`<div class="modal ${size}" role="dialog" aria-modal="true"><header><h3>${title}</h3><button class="icon-btn" data-x aria-label="Close"><i class="fas fa-xmark"></i></button></header><div class="body">${body}</div>${footer?`<footer>${footer}</footer>`:""}</div>`;
+    const close=v=>{o.remove();document.removeEventListener("keydown",esc_);resolve(v);};
+    const esc_=e=>{if(e.key==="Escape")close(null);};
+    document.addEventListener("keydown",esc_);
+    o.addEventListener("mousedown",e=>{if(e.target===o)close(null);});
+    o.querySelector("[data-x]").onclick=()=>close(null);
+    $("#modal-root").appendChild(o); o.close=close; if(onMount) onMount(o,close);
+  });
+}
+const confirmBox = (title,msg,okLabel="Confirm",danger=false) => modal({title:esc(title),size:"sm",
+  body:`<p style="margin:0;line-height:1.5">${msg}</p>`,
+  footer:`<button class="btn" data-no>Cancel</button><button class="btn ${danger?"danger":"primary"}" data-yes>${esc(okLabel)}</button>`,
+  onMount:(o,c)=>{o.querySelector("[data-no]").onclick=()=>c(false);o.querySelector("[data-yes]").onclick=()=>c(true);}}).then(v=>!!v);
+const busy = async (btn,fn) => { if(btn){btn.disabled=true;btn.dataset.h=btn.innerHTML;btn.innerHTML='<span class="spinner sm" style="display:inline-block"></span>';}
+  try{ return await fn(); } finally { if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.h;} } };
+function download(name,text,type="text/csv;charset=utf-8"){ const b=new Blob([text],{type}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+const csvCell = v => { let s=String(v==null?"":v); if(/^[=+\-@\t\r]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+const toCSV = rows => "\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+function parseCSV(text){ const rows=[]; let row=[],cur="",q=false; text=text.replace(/^\ufeff/,"");
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c=='"'){ if(text[i+1]=='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c=='"') q=true; else if(c==",") {row.push(cur);cur="";}
+    else if(c=="\n"||c=="\r"){ if(c=="\r"&&text[i+1]=="\n") i++; row.push(cur);cur=""; if(row.some(x=>x.trim()!=="")) rows.push(row); row=[]; }
+    else cur+=c; }
+  row.push(cur); if(row.some(x=>x.trim()!=="")) rows.push(row); return rows; }
+
+/* ================= STATE ================= */
+const S = { user:null, year:BASE_YEAR, classes:{}, students:[], archive:null, marks:null, staff:null, loaded:false };
+const sessGet = () => { try{ return JSON.parse(sessionStorage.getItem("whc_session")||"null"); }catch(e){ return null; } };
+const sessSet = u => sessionStorage.setItem("whc_session", JSON.stringify(u));
+
+/* ================= LOGIN (same whc_staff records as the other portals) ================= */
+const MSG = { empty:"Please enter your username and password.", bad:"Incorrect username or password.", net:"Can't reach the school database. Check your connection and try again.", perm:"Access was denied by the database rules. Please contact the administrator." };
+async function login(username,password){
+  username=(username||"").trim(); password=(password||"").trim();
+  if(!username||!password) throw new Error(MSG.empty);
+  if(navigator.onLine===false) throw new Error(MSG.net);
+  if(username.toLowerCase()===ADMIN_USERNAME.toLowerCase()){
+    try{ await persistReady; await signInWithEmailAndPassword(auth,ADMIN_EMAIL,password); }
+    catch(e){ throw new Error(/network|unavailable/.test(String(e.code))?MSG.net:MSG.bad); }
+    return { id:"whc-admin", role:"principal", rawRole:"admin", name:"WHC Admin", username:ADMIN_USERNAME, className:"", subject:"" };
+  }
+  try{ await ensureAuth(); }catch(e){ throw new Error(MSG.net); }
+  try{
+    const snap = await getDocs(query(collection(db,C.staff), where("username","==",username), where("password","==",password), limit(1)));
+    if(snap.empty) throw new Error(MSG.bad);
+    const d=snap.docs[0].data();
+    return { id:snap.docs[0].id, role:["principal","deputy_principal","vice_principal","admin"].includes(d.role)?"principal":(d.role||"teacher"),
+             rawRole:d.role||"teacher", name:d.name||username, username:d.username||username, className:d.className||"", subject:d.subject||"" };
+  }catch(e){ if(e.message===MSG.bad) throw e; throw new Error(/permission-denied/.test(String(e.code))?MSG.perm:MSG.net); }
+}
+const ROLE_LABEL = { principal:"Principal", deputy_principal:"Deputy Principal", vice_principal:"Vice Principal", sectional_head:"Sectional Head", teacher:"Teacher", admin:"Administrator" };
+const roleLabel = u => ROLE_LABEL[u.rawRole] || ROLE_LABEL[u.role] || "Staff";
+
+/* ================= PERMISSIONS (client-side – see README for the server-side limitation) ================= */
+const isAdminLevel = () => S.user && S.user.role==="principal";
+const gradeNum = n => { const m=String(n||"").match(/grade\s*(\d+)/i); return m?parseInt(m[1],10):null; };
+const gradeSuffix = n => { const m=String(n||"").match(/grade\s*\d+\s*(.*)$/i); return m?m[1].trim().toLowerCase():""; };
+const gradeCmp = (a,b)=>{ const p=s=>{const m=String(s).match(/(\d+)\s*([A-Za-z]*)\s*$/);return m?{n:+m[1],x:m[2].toUpperCase()}:{n:1e9,x:String(s).toUpperCase()};};
+  const x=p(a),y=p(b); return x.n!==y.n?x.n-y.n:x.x!==y.x?x.x.localeCompare(y.x):String(a).localeCompare(String(b)); };
+const className = cid => (S.classes[cid]&&S.classes[cid].name)||cid;
+const classIds = () => Object.keys(S.classes).sort((a,b)=>gradeCmp(className(a),className(b)));
+/* Which classes can this user manage?
+   principal/deputy/vice/WHC@Admin: all.  teacher: the class on their staff record.
+   sectional head: their class + every parallel class of the same grade. */
+function scopeSet(){
+  if(!S.user) return new Set();
+  if(isAdminLevel()) return new Set(classIds());
+  const mine=(S.user.className||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+  const own=classIds().filter(cid=>mine.includes(cid)||mine.includes(className(cid)));
+  if(S.user.rawRole==="sectional_head"){
+    const grades=new Set(own.map(cid=>gradeNum(className(cid))).filter(g=>g!=null));
+    return new Set(classIds().filter(cid=>own.includes(cid)||grades.has(gradeNum(className(cid)))));
+  }
+  return new Set(own);
+}
+let _scope=null; const scope=()=>_scope||(_scope=scopeSet());
+const canManage = cid => scope().has(cid);
+
+/* ================= YEAR LOGIC (identical to Hindu Schedule so both always agree) ================= */
+function effClass(s,year){
+  year=Number(year); const ov=s["classOverride_"+year]; if(ov) return ov;
+  const home=s.classId, hc=S.classes[home], bg=hc?gradeNum(hc.name):null, by=s.baseYear!=null?Number(s.baseYear):BASE_YEAR;
+  if(bg==null) return home;
+  const tg=bg+(year-by); if(tg>11) return null; if(tg===bg||tg<1) return home;
+  const suf=gradeSuffix(hc.name); const ids=Object.keys(S.classes);
+  return ids.find(c=>gradeNum(S.classes[c].name)===tg&&gradeSuffix(S.classes[c].name)===suf)||ids.find(c=>gradeNum(S.classes[c].name)===tg)||home;
+}
+const ordOf = (s,year,k) => { const v=s["registerOrder_"+year]; return v!=null?v:s.registerOrder; };
+function members(cid,year=S.year){
+  const k="registerOrder_"+year;
+  return S.students.filter(s=>effClass(s,year)===cid).sort((a,b)=>{ const x=ordOf(a,year),y=ordOf(b,year);
+    if(x!=null&&y!=null) return x-y; if(x!=null) return -1; if(y!=null) return 1; return (a.name||"").localeCompare(b.name||""); });
+}
+const visibleStudents = (year=S.year) => S.students.filter(s=>{ const c=effClass(s,year); return c!=null && canManage(c); });
+const admYear = s => { const d=s.admissionDate; if(d&&/^\d{4}/.test(d)) return +d.slice(0,4); const ms=tsMs(s.createdAt); return ms?new Date(ms).getFullYear():(s.baseYear||BASE_YEAR); };
+
+/* ================= DATA LOAD ================= */
+async function loadAll(){
+  const [cs,ss]=await Promise.all([getDocs(collection(db,C.classes)),getDocs(collection(db,C.students))]);
+  S.classes={}; cs.forEach(d=>S.classes[d.id]={...d.data(),id:d.id});
+  S.students=ss.docs.map(d=>({id:d.id,...d.data()})); S.loaded=true; _scope=null;
+}
+async function loadArchive(force){ if(S.archive&&!force) return S.archive; const sn=await getDocs(collection(db,C.archive)); S.archive=sn.docs.map(d=>({id:d.id,...d.data()})); return S.archive; }
+async function loadMarks(force){ if(S.marks&&!force) return S.marks; const sn=await getDocs(collection(db,C.marks)); S.marks={}; sn.forEach(d=>S.marks[d.id]=d.data()); return S.marks; }
+
+/* ================= AUDIT ================= */
+function auditRef(){ return doc(collection(db,C.audit)); }
+function auditEntry(action,s,details){ return { at:serverTimestamp(), byId:S.user.id, byName:S.user.name, byRole:roleLabel(S.user), action,
+  studentId:s?s.id:"", studentName:s?(s.name||s.fullName||""):"", classId:s?(s.classId||""):"", year:S.year, details:details||"" }; }
+const logAudit = (action,s,details)=>addDoc(collection(db,C.audit),auditEntry(action,s,details)).catch(e=>console.warn("audit",e));
+
+/* ================= STUDENT OPERATIONS ================= */
+const PHONE_RE=/^[0-9+\-\s()]{7,18}$/;
+function validateStudent(f,{isNew}){
+  const e=[];
+  if(!f.fullName||f.fullName.trim().length<2) e.push("Full name is required.");
+  if(!f.indexNo||!f.indexNo.trim()) e.push("Admission number is required.");
+  if(f.indexNo&&f.indexNo.length>30) e.push("Admission number is too long (max 30).");
+  if(!["Male","Female"].includes(f.gender)) e.push("Select the gender.");
+  if(!f.classId||!S.classes[f.classId]) e.push("Select a class.");
+  else if(!canManage(f.classId)) e.push("You are not allowed to manage that class.");
+  if(f.dob){ const d=new Date(f.dob); if(isNaN(d)||d>new Date()||d.getFullYear()<1990) e.push("Date of birth is not valid."); }
+  if(f.admissionDate){ const d=new Date(f.admissionDate); if(isNaN(d)||d>new Date(Date.now()+864e5)) e.push("Admission date is not valid."); }
+  if(f.guardianPhone&&!PHONE_RE.test(f.guardianPhone)) e.push("Guardian telephone number is not valid.");
+  if((f.address||"").length>300||(f.notes||"").length>1000) e.push("Address or notes too long.");
+  return e;
+}
+const cleanStudent = f => ({ fullName:(f.fullName||"").trim(), nameInitials:(f.nameInitials||"").trim(), name:((f.nameInitials||"").trim()||(f.fullName||"").trim()),
+  indexNo:(f.indexNo||"").trim().replace(/\s+/g," "), gender:f.gender, dob:f.dob||"", admissionDate:f.admissionDate||"", address:(f.address||"").trim(),
+  guardianName:(f.guardianName||"").trim(), guardianPhone:(f.guardianPhone||"").trim(), notes:(f.notes||"").trim() });
+function findDuplicates(f,exceptId){
+  const idx=normIdx(f.indexNo), all=S.students.concat(S.archive||[]);
+  const byIndex=all.find(s=>s.id!==exceptId&&normIdx(s.indexNo)===idx&&idx);
+  const nm=(f.fullName||"").trim().toLowerCase();
+  const similar=all.filter(s=>s.id!==exceptId&&nm&&((s.fullName||s.name||"").trim().toLowerCase()===nm)&&(!f.dob||!s.dob||s.dob===f.dob));
+  return { byIndex, similar };
+}
+async function addStudent(f,photo){
+  const errs=validateStudent(f,{isNew:true}); if(errs.length) throw new Error(errs.join(" "));
+  const d=cleanStudent(f), year=S.year, order=members(f.classId,year).reduce((m,s)=>Math.max(m,(ordOf(s,year)??-1)),-1)+1;
+  const ref=doc(collection(db,C.students)), lock=doc(db,C.locks,lockId(d.indexNo));
+  const rec={ ...d, classId:f.classId, baseYear:year, registerOrder:order, ["registerOrder_"+year]:order, createdAt:serverTimestamp(), createdBy:S.user.name, updatedAt:serverTimestamp(), updatedBy:S.user.name };
+  if(photo) rec.photo=photo;
+  await runTransaction(db,async tx=>{
+    const l=await tx.get(lock); if(l.exists()) throw new Error("Admission number "+d.indexNo+" is already registered.");
+    tx.set(lock,{studentId:ref.id,indexNo:d.indexNo,at:serverTimestamp()});
+    tx.set(ref,rec);
+    tx.set(auditRef(),auditEntry("add",{id:ref.id,name:d.name,classId:f.classId},`Added to ${className(f.classId)} (register no. ${order+1})`));
+  });
+  const local={id:ref.id,...rec,createdAt:{seconds:Date.now()/1000},updatedAt:{seconds:Date.now()/1000}}; S.students.push(local); return local;
+}
+async function editStudent(s,f,photo,removePhoto){
+  const errs=validateStudent({...f,classId:effClass(s,S.year)||s.classId},{isNew:false}); if(errs.length) throw new Error(errs.join(" "));
+  const cid=effClass(s,S.year); if(!canManage(cid)) throw new Error("You are not allowed to edit this student.");
+  const d=cleanStudent(f), patch={...d,updatedAt:serverTimestamp(),updatedBy:S.user.name};
+  if(photo) patch.photo=photo; else if(removePhoto) patch.photo="";
+  const changed=Object.keys(d).filter(k=>String(s[k]||"")!==String(d[k]||"")).map(k=>k);
+  if(photo||removePhoto) changed.push("photo");
+  const newIdx=normIdx(d.indexNo), oldIdx=normIdx(s.indexNo);
+  await runTransaction(db,async tx=>{
+    if(newIdx!==oldIdx){
+      const nl=doc(db,C.locks,lockId(d.indexNo)), snap=await tx.get(nl);
+      if(snap.exists()&&snap.data().studentId!==s.id) throw new Error("Admission number "+d.indexNo+" belongs to another student.");
+      tx.set(nl,{studentId:s.id,indexNo:d.indexNo,at:serverTimestamp()});
+      if(oldIdx){ const ol=doc(db,C.locks,lockId(s.indexNo)); const os=await tx.get(ol); if(os.exists()&&os.data().studentId===s.id) tx.delete(ol); }
+    }
+    tx.update(doc(db,C.students,s.id),patch);
+    tx.set(auditRef(),auditEntry("edit",{...s,name:d.name},"Changed: "+(changed.join(", ")||"no fields")));
+  });
+  Object.assign(s,d,{updatedAt:{seconds:Date.now()/1000},updatedBy:S.user.name}); if(photo) s.photo=photo; else if(removePhoto) s.photo="";
+}
+/* Transfer. mode "permanent": new home class from this year on (earlier years keep their class through classOverride_<year>).
+   mode "year": only for the selected year (Schedule's classOverride_<year>). Marks are never touched. */
+async function transferStudent(s,toCid,mode){
+  const year=S.year, from=effClass(s,year);
+  if(!canManage(from)||!canManage(toCid)) throw new Error("You can only transfer students between classes you manage.");
+  if(from===toCid) throw new Error("The student is already in that class.");
+  const order=members(toCid,year).reduce((m,x)=>Math.max(m,(ordOf(x,year)??-1)),-1)+1, patch={};
+  if(mode==="year"){ patch["classOverride_"+year]=toCid; }
+  else{
+    const oldBase=s.baseYear!=null?Number(s.baseYear):BASE_YEAR;
+    for(let y=oldBase;y<year;y++){ if(!s["classOverride_"+y]){ const ec=effClass(s,y); if(ec) patch["classOverride_"+y]=ec; } }
+    patch.classId=toCid; patch.baseYear=year;
+    if(s["classOverride_"+year]) patch["classOverride_"+year]=toCid;
+  }
+  patch["registerOrder_"+year]=order;
+  const entry={at:Date.now(),year,from,to:toCid,mode,by:S.user.name};
+  const upd={...patch,transferHistory:(s.transferHistory||[]).concat([entry]),updatedAt:serverTimestamp(),updatedBy:S.user.name};
+  const b=writeBatch(db); b.update(doc(db,C.students,s.id),upd);
+  b.set(auditRef(),auditEntry("transfer",s,`${className(from)} → ${className(toCid)} (${mode==="year"?"year "+year+" only":"permanent from "+year})`));
+  await b.commit();
+  Object.keys(upd).forEach(k=>{ if(k!=="updatedAt") s[k]=upd[k]; });
+}
+async function archiveStudent(s,reason){
+  const cid=effClass(s,S.year)||s.classId; if(!canManage(cid)) throw new Error("You are not allowed to remove this student.");
+  const {id,...data}=s; const b=writeBatch(db);
+  b.set(doc(db,C.archive,s.id),{...data,archivedAt:serverTimestamp(),archivedBy:S.user.name,archivedFromClass:cid,archivedYear:S.year,archiveReason:reason||""});
+  b.delete(doc(db,C.students,s.id));
+  b.set(auditRef(),auditEntry("archive",s,`Archived from ${className(cid)}${reason?" – "+reason:""}`));
+  await b.commit();
+  S.students=S.students.filter(x=>x.id!==s.id); if(S.archive) S.archive.push({...data,id:s.id,archivedAt:{seconds:Date.now()/1000},archivedFromClass:cid});
+}
+async function restoreStudent(a){
+  if(!isAdminLevel()) throw new Error("Only the Principal can restore students.");
+  const {id,archivedAt,archivedBy,archivedFromClass,archivedYear,archiveReason,...data}=a;
+  if(!S.classes[data.classId]&&!data.classOverride_2026) { /* class may have been renamed – still restore */ }
+  const b=writeBatch(db); b.set(doc(db,C.students,a.id),{...data,updatedAt:serverTimestamp(),updatedBy:S.user.name}); b.delete(doc(db,C.archive,a.id));
+  b.set(auditRef(),auditEntry("restore",{id:a.id,name:a.name,classId:a.classId},"Restored from archive"));
+  await b.commit();
+  S.students.push({...data,id:a.id}); S.archive=S.archive.filter(x=>x.id!==a.id);
+}
+async function saveOrder(cid,ids){
+  if(!canManage(cid)) throw new Error("You are not allowed to reorder this class.");
+  const year=S.year, b=writeBatch(db);
+  ids.forEach((id,i)=>b.update(doc(db,C.students,id),{["registerOrder_"+year]:i,updatedAt:serverTimestamp(),updatedBy:S.user.name}));
+  b.set(auditRef(),auditEntry("reorder",{id:"",name:"",classId:cid},`Register order saved for ${className(cid)} (${year})`));
+  await b.commit(); ids.forEach((id,i)=>{ const s=S.students.find(x=>x.id===id); if(s) s["registerOrder_"+year]=i; });
+}
+
+/* ================= SHELL / ROUTER ================= */
+const NAV = () => { const a=isAdminLevel(), sh=S.user.rawRole==="sectional_head";
+  const items=[["#/dashboard","fa-gauge-high","Dashboard"],["#/students","fa-user-graduate","Students"],["#/classes","fa-school","Classes"],["#/order","fa-arrow-down-1-9","Register Order"],["#/import","fa-file-import","Bulk Import"]];
+  const admin=[["#/staff","fa-chalkboard-user","Staff & Permissions"],["#/archive","fa-box-archive","Archive"],["#/activity","fa-clock-rotate-left","Activity Log"],["#/backup","fa-database","Backup & Recovery"]];
+  return {main:items, admin:a?admin:[]}; };
+function buildNav(){ const n=NAV(); const link=([h,i,t])=>`<a href="${h}" data-r="${h}"><i class="fas ${i}"></i><span>${t}</span></a>`;
+  $("#nav").innerHTML=`<h5>Student management</h5>${n.main.map(link).join("")}${n.admin.length?`<h5>Administration</h5>${n.admin.map(link).join("")}`:""}`; }
+function setActiveNav(){ const h=location.hash.split("/").slice(0,2).join("/")||"#/dashboard"; $$("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.r===h||(h==="#/student"&&a.dataset.r==="#/students")||(h==="#/class"&&a.dataset.r==="#/classes"))); }
+const routes = {};
+async function route(){
+  if(!S.user) return; const parts=(location.hash||"#/dashboard").replace(/^#\//,"").split("/"); const name=parts[0]||"dashboard", arg=decodeURIComponent(parts.slice(1).join("/"));
+  setActiveNav(); document.body.classList.remove("mob-open");
+  const v=$("#view"); v.innerHTML='<div class="empty"><div class="spinner" style="margin:0 auto 1rem"></div>Loading…</div>';
+  const fn=routes[name]||routes.dashboard;
+  try{ await fn(v,arg); window.scrollTo(0,0); }catch(e){ console.error(e); v.innerHTML=`<div class="card empty"><i class="fas fa-triangle-exclamation"></i><b>Something went wrong</b><p>${esc(e.message||e)}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; }
+}
+const rerender = () => route();
+const head = (title,sub,actions="") => `<div class="page-head"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:""}</div><div class="row no-print">${actions}</div></div>`;
+const genderBadge = s => `<span class="badge ${s.gender==="Male"?"b-m":s.gender==="Female"?"b-f":"b-y"}">${esc(s.gender||"—")}</span>`;
+const avatarOf = s => `<div class="avatar">${s.photo?`<img src="${esc(s.photo)}" alt="">`:esc(initials(s.fullName||s.name))}</div>`;
+const stud = id => S.students.find(s=>s.id===id);
+const needAccess = (s)=>{ const c=effClass(s,S.year); return c!=null&&canManage(c); };
+const recent = { get(){ try{ return JSON.parse(localStorage.getItem("sm_recent_"+S.user.id)||"[]"); }catch(e){return [];} }, push(id){ try{ const r=[id,...this.get().filter(x=>x!==id)].slice(0,8); localStorage.setItem("sm_recent_"+S.user.id,JSON.stringify(r)); }catch(e){} } };
+const studentRow = s => { const cid=effClass(s,S.year); return `<tr data-id="${esc(s.id)}"><td><div class="sname">${avatarOf(s)}<div><b>${esc(s.name||s.fullName)}</b><small>${esc(s.fullName&&s.fullName!==s.name?s.fullName:"")}</small></div></div></td>
+  <td>${esc(s.indexNo||"—")}</td><td><span class="badge b-c">${esc(className(cid))}</span></td><td>${genderBadge(s)}</td><td>${calcAge(s.dob)??"—"}</td><td>${admYear(s)}</td><td>${esc(s.guardianPhone||"—")}</td>
+  <td class="no-print"><div class="row" style="flex-wrap:nowrap"><a class="btn sm" href="#/student/${encodeURIComponent(s.id)}" title="View profile"><i class="fas fa-eye"></i></a>
+  <button class="btn sm" data-act="edit" data-id="${esc(s.id)}" title="Edit"><i class="fas fa-pen"></i></button>
+  <button class="btn sm" data-act="transfer" data-id="${esc(s.id)}" title="Transfer"><i class="fas fa-right-left"></i></button>
+  <button class="btn sm" data-act="archive" data-id="${esc(s.id)}" title="Remove / archive" style="color:var(--danger)"><i class="fas fa-box-archive"></i></button></div></td></tr>`; };
+
+/* ---------- DASHBOARD ---------- */
+let chartRefs=[]; const killCharts=()=>{ chartRefs.forEach(c=>{try{c.destroy();}catch(e){}}); chartRefs=[]; };
+routes.dashboard = async v => {
+  killCharts(); const vs=visibleStudents(), boys=vs.filter(s=>s.gender==="Male").length, girls=vs.filter(s=>s.gender==="Female").length;
+  const cls=classIds().filter(c=>canManage(c)); const adm=isAdminLevel();
+  const rc=[...vs].filter(s=>s.createdAt).sort((a,b)=>tsMs(b.createdAt)-tsMs(a.createdAt)).slice(0,6);
+  const ru=[...vs].filter(s=>s.updatedAt&&s.updatedBy).sort((a,b)=>tsMs(b.updatedAt)-tsMs(a.updatedAt)).slice(0,6);
+  const rv=recent.get().map(stud).filter(s=>s&&needAccess(s));
+  const li = s=>`<a class="r" href="#/student/${encodeURIComponent(s.id)}" style="display:flex;gap:.7rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">${avatarOf(s)}<div style="flex:1"><b style="font-size:.88rem">${esc(s.name||s.fullName)}</b><br><small style="color:var(--muted)">${esc(className(effClass(s,S.year)))} · ${esc(s.indexNo||"")}</small></div><small style="color:var(--muted)">${esc(fmtTs(s.updatedAt&&s.updatedBy?s.updatedAt:s.createdAt))}</small></a>`;
+  v.innerHTML=head(`Welcome, ${esc(S.user.name)}`,`${esc(roleLabel(S.user))} · ${S.year} · ${cls.length?esc(cls.map(className).slice(0,6).join(", "))+(cls.length>6?" +"+(cls.length-6)+" more":""):"No class assigned"}`,
+    cls.length?`<a class="btn primary" href="#/students" data-add="1"><i class="fas fa-user-plus"></i> Add Student</a>`:"")+
+  `<div class="grid g4" style="margin-bottom:1rem">
+    <div class="card stat s-blue"><i class="fas fa-users"></i><div><b>${vs.length}</b><span>Total students</span></div></div>
+    <div class="card stat s-green"><i class="fas fa-person"></i><div><b>${boys}</b><span>Boys</span></div></div>
+    <div class="card stat s-pink"><i class="fas fa-person-dress"></i><div><b>${girls}</b><span>Girls</span></div></div>
+    <div class="card stat s-violet"><i class="fas fa-school"></i><div><b>${cls.length}</b><span>${adm?"Total classes":"Assigned classes"}</span></div></div></div>
+  ${!cls.length?`<div class="note" style="margin-bottom:1rem"><i class="fas fa-circle-info"></i> No class is assigned to your account, so there are no students to manage. Ask the Principal to set your class in Teacher Management.</div>`:""}
+  <div class="grid g2"><div class="card"><h3><i class="fas fa-chart-column" style="color:var(--primary-2)"></i> Class-wise students (${S.year})</h3><div class="chart-box"><canvas id="ch-class"></canvas></div></div>
+   <div class="card"><h3><i class="fas fa-magnifying-glass" style="color:var(--primary-2)"></i> Quick student search</h3>
+    <div class="filters"><input type="search" id="qs" placeholder="Name, admission no., class…" style="flex:1"></div><div id="qs-out" style="max-height:250px;overflow:auto"><div class="empty" style="padding:1.2rem">Type to search your students</div></div></div></div>
+  <div class="grid g3" style="margin-top:1rem">
+    <div class="card"><h3><i class="fas fa-user-plus" style="color:var(--accent)"></i> Recently added</h3>${rc.length?rc.map(li).join(""):'<div class="empty" style="padding:1rem">No recent additions</div>'}</div>
+    <div class="card"><h3><i class="fas fa-pen-to-square" style="color:var(--gold)"></i> Recently updated</h3>${ru.length?ru.map(li).join(""):'<div class="empty" style="padding:1rem">No recent updates</div>'}</div>
+    <div class="card"><h3><i class="fas fa-eye" style="color:var(--violet)"></i> Recently viewed</h3>${rv.length?rv.map(li).join(""):'<div class="empty" style="padding:1rem">Nothing viewed yet</div>'}</div></div>`;
+  if(window.Chart&&cls.length){ const cnt=cls.map(c=>members(c).length); chartRefs.push(new Chart($("#ch-class"),{type:"bar",data:{labels:cls.map(className),datasets:[{label:"Students",data:cnt,backgroundColor:"rgba(22,115,217,.8)",borderRadius:6}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{ticks:{maxRotation:60,autoSkip:false,font:{size:10}}}}}})); }
+  const qs=$("#qs"); qs.oninput=()=>{ const r=searchStudents(qs.value,8); $("#qs-out").innerHTML=r.length?r.map(li).join(""):`<div class="empty" style="padding:1.2rem">${qs.value.trim()?"No matching students":"Type to search your students"}</div>`; };
+  const add=$("[data-add]"); if(add) add.onclick=e=>{ e.preventDefault(); location.hash="#/students"; setTimeout(()=>openStudentForm(),250); };
+};
+function searchStudents(q,max=50,pool){
+  q=String(q||"").trim().toLowerCase(); if(!q) return []; const list=pool||visibleStudents();
+  return list.filter(s=>[s.name,s.fullName,s.nameInitials,s.indexNo,s.id,className(effClass(s,S.year)),s.guardianName].some(x=>String(x||"").toLowerCase().includes(q))).slice(0,max);
+}
+
+/* ---------- STUDENTS LIST ---------- */
+const LS={q:"",cls:"",gender:"",ay:"",page:1,size:25};
+routes.students = async v => {
+  const cls=classIds().filter(c=>canManage(c)); const canAdd=cls.length>0;
+  const years=[...new Set(visibleStudents().map(admYear))].sort((a,b)=>b-a);
+  v.innerHTML=head("Students",`${esc(S.year)} · register numbers follow the saved register order`,
+    `<button class="btn" id="b-csv"><i class="fas fa-file-csv"></i> CSV</button><button class="btn" id="b-pdf"><i class="fas fa-file-pdf"></i> PDF</button>${canAdd?`<button class="btn primary" id="b-add"><i class="fas fa-user-plus"></i> Add Student</button>`:""}`)+
+  `<div class="card"><div class="filters">
+    <input type="search" id="f-q" placeholder="Search name, admission no., student ID…" value="${esc(LS.q)}">
+    <select id="f-c"><option value="">All classes</option>${cls.map(c=>`<option value="${esc(c)}" ${LS.cls===c?"selected":""}>${esc(className(c))}</option>`).join("")}</select>
+    <select id="f-g"><option value="">All genders</option><option ${LS.gender==="Male"?"selected":""}>Male</option><option ${LS.gender==="Female"?"selected":""}>Female</option></select>
+    <select id="f-y"><option value="">All admission years</option>${years.map(y=>`<option ${String(LS.ay)===String(y)?"selected":""}>${y}</option>`).join("")}</select></div>
+    <div id="tbl"></div></div>`;
+  const filtered=()=>{ let l=visibleStudents(); const q=LS.q.trim().toLowerCase();
+    if(LS.cls) l=l.filter(s=>effClass(s,S.year)===LS.cls); if(LS.gender) l=l.filter(s=>s.gender===LS.gender); if(LS.ay) l=l.filter(s=>String(admYear(s))===String(LS.ay));
+    if(q) l=l.filter(s=>[s.name,s.fullName,s.indexNo,s.id].some(x=>String(x||"").toLowerCase().includes(q)));
+    return l.sort((a,b)=>gradeCmp(className(effClass(a,S.year)),className(effClass(b,S.year)))||((ordOf(a,S.year)??1e9)-(ordOf(b,S.year)??1e9))||(a.name||"").localeCompare(b.name||"")); };
+  const draw=()=>{ const l=filtered(), pages=Math.max(1,Math.ceil(l.length/LS.size)); LS.page=Math.min(LS.page,pages); const slice=l.slice((LS.page-1)*LS.size,LS.page*LS.size);
+    $("#tbl").innerHTML=l.length?`<div class="tbl-wrap"><table><thead><tr><th>Student</th><th>Admission no.</th><th>Class</th><th>Gender</th><th>Age</th><th>Adm. year</th><th>Guardian tel.</th><th class="no-print">Actions</th></tr></thead><tbody>${slice.map(studentRow).join("")}</tbody></table></div>
+      <div class="pager"><span>${l.length} student${l.length===1?"":"s"} · page ${LS.page} of ${pages}</span><div class="row"><select id="f-s" class="sel">${[25,50,100].map(n=>`<option ${LS.size===n?"selected":""}>${n}</option>`).join("")}</select>
+      <button class="btn sm" id="pg-p" ${LS.page<=1?"disabled":""}><i class="fas fa-chevron-left"></i></button><button class="btn sm" id="pg-n" ${LS.page>=pages?"disabled":""}><i class="fas fa-chevron-right"></i></button></div></div>`
+      :`<div class="empty"><i class="fas fa-user-slash"></i>${cls.length?"No students match these filters.":"No class assigned to your account."}</div>`;
+    const p=$("#pg-p"),n=$("#pg-n"),sz=$("#f-s"); if(p)p.onclick=()=>{LS.page--;draw();}; if(n)n.onclick=()=>{LS.page++;draw();}; if(sz)sz.onchange=()=>{LS.size=+sz.value;LS.page=1;draw();}; };
+  draw();
+  $("#f-q").oninput=e=>{LS.q=e.target.value;LS.page=1;draw();}; $("#f-c").onchange=e=>{LS.cls=e.target.value;LS.page=1;draw();}; $("#f-g").onchange=e=>{LS.gender=e.target.value;LS.page=1;draw();}; $("#f-y").onchange=e=>{LS.ay=e.target.value;LS.page=1;draw();};
+  $("#b-csv").onclick=()=>exportStudentsCSV(filtered(),"students");
+  $("#b-pdf").onclick=()=>exportStudentsPDF(filtered(),"Student list");
+  const add=$("#b-add"); if(add) add.onclick=()=>openStudentForm(null,LS.cls||undefined);
+  $("#tbl").onclick=studentActions;
+};
+async function studentActions(e){ const b=e.target.closest("[data-act]"); if(!b) return; const s=stud(b.dataset.id); if(!s) return;
+  if(b.dataset.act==="edit") openStudentForm(s); else if(b.dataset.act==="transfer") openTransfer(s); else if(b.dataset.act==="archive") doArchive(s); }
+function exportStudentsCSV(list,name){ if(!list.length) return toast("Nothing to export.","warn");
+  const rows=[["Class","Register no.","Admission no.","Name","Full name","Gender","Date of birth","Age","Admission date","Guardian","Guardian tel.","Address"]];
+  list.forEach(s=>{ const c=effClass(s,S.year); rows.push([className(c),(ordOf(s,S.year)??"")===""?"":ordOf(s,S.year)+1,s.indexNo,s.name,s.fullName,s.gender,s.dob,calcAge(s.dob)??"",s.admissionDate,s.guardianName,s.guardianPhone,s.address]); });
+  download(`${name}_${S.year}.csv`,toCSV(rows)); logAudit("export",null,`CSV export of ${list.length} students`); }
+function exportStudentsPDF(list,title){ if(!list.length) return toast("Nothing to export.","warn"); if(!window.jspdf) return toast("PDF library could not load. Check your internet connection.","error");
+  const {jsPDF}=window.jspdf, d=new jsPDF({orientation:"landscape"}); d.setFontSize(15); d.text("B/Hindu College Welimada – "+title,14,14); d.setFontSize(9); d.text(`Year ${S.year} · ${list.length} students · printed ${new Date().toLocaleString("en-GB")}`,14,20);
+  d.autoTable({startY:25,head:[["Class","No.","Admission no.","Name","Gender","DOB","Guardian","Tel."]],body:list.map(s=>[className(effClass(s,S.year)),(ordOf(s,S.year)??"")===""?"":ordOf(s,S.year)+1,s.indexNo||"",s.fullName||s.name||"",s.gender||"",s.dob||"",s.guardianName||"",s.guardianPhone||""]),styles:{fontSize:8},headStyles:{fillColor:[11,79,156]}});
+  d.save(`${title.replace(/\s+/g,"_")}_${S.year}.pdf`); logAudit("export",null,`PDF export of ${list.length} students`); }
+
+/* ---------- ADD / EDIT FORM ---------- */
+function resizePhoto(file){ return new Promise((res,rej)=>{ if(!file.type.startsWith("image/")) return rej(new Error("Choose an image file."));
+  const fr=new FileReader(); fr.onerror=()=>rej(new Error("Could not read the image.")); fr.onload=()=>{ const img=new Image(); img.onerror=()=>rej(new Error("Invalid image."));
+    img.onload=()=>{ const m=320,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",.8)); }; img.src=fr.result; }; fr.readAsDataURL(file); }); }
+async function openStudentForm(s,presetCls){
+  const edit=!!s, cls=classIds().filter(canManage); if(!cls.length) return toast("No class assigned to you.","warn");
+  const v=k=>esc(s?(s[k]||""):""), cur=s?effClass(s,S.year):(presetCls&&canManage(presetCls)?presetCls:cls[0]);
+  let photo=null, rmPhoto=false;
+  const body=`<form id="sf" novalidate><div class="fgrid">
+   <div class="field"><label>Admission no. / unique ID <span class="req">*</span></label><input name="indexNo" value="${v("indexNo")}" maxlength="30" required></div>
+   <div class="field"><label>Class <span class="req">*</span></label><select name="classId" ${edit?"disabled":""}>${cls.map(c=>`<option value="${esc(c)}" ${c===cur?"selected":""}>${esc(className(c))}</option>`).join("")}</select>${edit?'<span class="hint">Use Transfer to change class.</span>':""}</div>
+   <div class="field full"><label>Full name <span class="req">*</span></label><input name="fullName" value="${v("fullName")||(s?v("name"):"")}" required></div>
+   <div class="field"><label>Name with initials</label><input name="nameInitials" value="${v("nameInitials")}"><span class="hint">Shown in Hindu Schedule. Defaults to full name.</span></div>
+   <div class="field"><label>Gender <span class="req">*</span></label><select name="gender"><option value="">Select…</option><option ${s&&s.gender==="Male"?"selected":""}>Male</option><option ${s&&s.gender==="Female"?"selected":""}>Female</option></select></div>
+   <div class="field"><label>Date of birth</label><input type="date" name="dob" value="${v("dob")}" max="${new Date().toISOString().slice(0,10)}"></div>
+   <div class="field"><label>Age</label><input id="age" readonly value="${s&&calcAge(s.dob)!=null?calcAge(s.dob):""}" placeholder="Auto"></div>
+   <div class="field"><label>Admission date</label><input type="date" name="admissionDate" value="${s?v("admissionDate"):new Date().toISOString().slice(0,10)}"></div>
+   <div class="field"><label>Guardian name</label><input name="guardianName" value="${v("guardianName")}"></div>
+   <div class="field"><label>Guardian telephone</label><input name="guardianPhone" value="${v("guardianPhone")}" inputmode="tel"></div>
+   <div class="field full"><label>Address</label><input name="address" value="${v("address")}" maxlength="300"></div>
+   <div class="field full"><label>Additional information</label><textarea name="notes" rows="2" maxlength="1000">${v("notes")}</textarea></div>
+   <div class="field full"><label>Photograph (optional)</label><div class="row"><div class="avatar" id="pv" style="width:54px;height:54px;border-radius:14px">${s&&s.photo?`<img src="${esc(s.photo)}">`:'<i class="fas fa-camera"></i>'}</div><input type="file" id="pf" accept="image/*">${s&&s.photo?'<button type="button" class="btn sm" id="pr">Remove</button>':""}</div></div>
+  </div><div id="sf-err" class="note" style="display:none;margin-top:1rem;background:rgba(225,29,72,.1);border-color:rgba(225,29,72,.4)"></div></form>`;
+  await modal({title:`<i class="fas ${edit?"fa-pen":"fa-user-plus"}"></i> ${edit?"Edit student":"Add new student"}`,body,size:"",
+    footer:`<button class="btn" data-c>Cancel</button><button class="btn primary" data-s>${edit?"Save changes":"Add student"}</button>`,
+    onMount:(o,close)=>{ const f=o.querySelector("#sf"), err=o.querySelector("#sf-err"), show=m=>{err.style.display="block";err.textContent=m;};
+      f.dob.oninput=()=>{o.querySelector("#age").value=calcAge(f.dob.value)??"";};
+      o.querySelector("#pf").onchange=async e=>{ try{ photo=await resizePhoto(e.target.files[0]); rmPhoto=false; o.querySelector("#pv").innerHTML=`<img src="${photo}">`; }catch(x){ show(x.message); } };
+      const pr=o.querySelector("#pr"); if(pr) pr.onclick=()=>{ rmPhoto=true;photo=null;o.querySelector("#pv").innerHTML='<i class="fas fa-camera"></i>'; };
+      o.querySelector("[data-c]").onclick=()=>close(null);
+      o.querySelector("[data-s]").onclick=async ev=>{ const fd=Object.fromEntries(new FormData(f).entries()); if(edit) fd.classId=cur;
+        const errs=validateStudent(fd,{isNew:!edit}); if(errs.length) return show(errs.join(" "));
+        const dup=findDuplicates(fd,s&&s.id); if(dup.byIndex) return show(`Admission number ${fd.indexNo} already belongs to ${dup.byIndex.fullName||dup.byIndex.name}.`);
+        if(dup.similar.length&&!await confirmBox("Possible duplicate",`A student named <b>${esc(dup.similar[0].fullName||dup.similar[0].name)}</b> already exists (${esc(className(effClass(dup.similar[0],S.year)||dup.similar[0].classId))}). Save anyway?`,"Save anyway")) return;
+        await busy(ev.currentTarget,async()=>{ try{ if(edit) await editStudent(s,fd,photo,rmPhoto); else await addStudent(fd,photo);
+            toast(edit?"Student updated.":`${fd.fullName} added to ${className(fd.classId)}.`); close(true); rerender(); }catch(e){ console.error(e); show(/permission-denied/.test(String(e.code))?MSG.perm:(e.message||"Save failed.")); } }); }; } });
+}
+async function openTransfer(s){
+  const from=effClass(s,S.year), cls=classIds().filter(c=>canManage(c)&&c!==from); if(!cls.length) return toast("There is no other class you can transfer to.","warn");
+  await modal({title:'<i class="fas fa-right-left"></i> Transfer student',size:"sm",
+    body:`<p style="margin-top:0"><b>${esc(s.fullName||s.name)}</b><br><small>Currently in ${esc(className(from))} (${S.year})</small></p>
+      <div class="field"><label>New class</label><select id="t-c">${cls.map(c=>`<option value="${esc(c)}">${esc(className(c))}</option>`).join("")}</select></div>
+      <div class="field" style="margin-top:.8rem"><label>Transfer type</label><select id="t-m"><option value="permanent">Permanent (from ${S.year} onward)</option><option value="year">This year only (${S.year})</option></select></div>
+      <p class="hint" style="font-size:.8rem;color:var(--muted)">Examination marks stay with the original class and year and are never deleted.</p>`,
+    footer:'<button class="btn" data-c>Cancel</button><button class="btn primary" data-s>Transfer</button>',
+    onMount:(o,close)=>{ o.querySelector("[data-c]").onclick=()=>close(null);
+      o.querySelector("[data-s]").onclick=ev=>busy(ev.currentTarget,async()=>{ try{ await transferStudent(s,o.querySelector("#t-c").value,o.querySelector("#t-m").value); toast("Student transferred."); close(true); rerender(); }catch(e){ toast(e.message||"Transfer failed.","error"); } }); } });
+}
+async function doArchive(s){
+  const ok=await confirmBox("Remove student?",`<b>${esc(s.fullName||s.name)}</b> will be moved to the archive and disappear from the class lists and Hindu Schedule. Existing examination marks are kept. The Principal can restore the student later.`,"Archive student",true);
+  if(!ok) return; try{ await archiveStudent(s,""); toast("Student archived."); if(location.hash.startsWith("#/student/")) location.hash="#/students"; else rerender(); }catch(e){ toast(/permission-denied/.test(String(e.code))?"Archiving needs the updated Firestore rules (see README).":(e.message||"Failed"),"error"); }
+}
+
+/* ================= MARKS (reads Hindu Schedule's whc_marks exactly as stored) ================= */
+const DEF_9_11=["Religion","Tamil","English","Maths","Science","History","B1","B2","B3"];
+const DEF_6_8=["Religion","Tamil","Maths","Science","English","History","Civics","Art/Dance","PTS","Sinhala","ICT","Health","Geography"];
+function subjectsFor(cid){ const st=S.classes[cid]&&S.classes[cid].subjects; if(Array.isArray(st)&&st.length) return st; const n=className(cid).toLowerCase();
+  return (n.includes("11")||n.includes("10")||n.includes("9")||n.includes("09"))?DEF_9_11:DEF_6_8; }
+const isAb = v => String(v).trim().toLowerCase()==="ab";
+const gradeOf = v => { if(isAb(v)) return "Ab"; const n=parseFloat(v); if(isNaN(n)||v==="") return "—"; return n>=75?"A":n>=60?"B":n>=45?"C":n>35?"S":"W"; };
+const scCls = g => ({A:"sc-a",B:"sc-b",C:"sc-c",S:"sc-s",W:"sc-w",Ab:"sc-ab"})[g]||"sc-na";
+function totalsOf(row,subs){ let t=0,c=0; subs.forEach(x=>{ const n=parseFloat(row[x]); if(!isNaN(n)){t+=n;c++;} }); return {total:t,count:c,avg:c?t/subs.length:null}; }
+function termRecord(s,year,term){
+  if(!S.marks) return null; const suf=`_${year}_t${term}`, ec=effClass(s,year);
+  const has=id=>S.marks[id]&&S.marks[id].marks&&S.marks[id].marks[s.id];
+  let id=(ec&&has(ec+suf))?ec+suf:Object.keys(S.marks).find(k=>k.endsWith(suf)&&has(k)); if(!id) return null;
+  const cid=S.marks[id].classId||id.slice(0,-suf.length), row=S.marks[id].marks[s.id], subs=subjectsFor(cid), t=totalsOf(row,subs);
+  if(!t.count&&!subs.some(x=>isAb(row[x]))) return null;
+  const extras=Object.keys(row).filter(k=>!subs.includes(k)&&String(row[k]).trim()!=="");
+  let list=members(cid,year); if(!list.find(m=>m.id===s.id)) list=list.concat([s]);
+  const scored=list.map(m=>({id:m.id,total:(()=>{const r=S.marks[id].marks[m.id]; if(!r) return -1; const x=totalsOf(r,subs); return x.count?x.total:-1;})()}));
+  const sorted=scored.filter(x=>x.total>=0).sort((a,b)=>b.total-a.total);
+  const rank=t.count?sorted.findIndex(x=>x.id===s.id)+1:null;
+  return { year,term,cid,subs,row,extras,...t,rank,of:sorted.length };
+}
+const recGrade = r => r.avg==null?"—":gradeOf(r.avg);
+
+/* ================= STUDENT PROFILE ================= */
+routes.student = async (v,id) => {
+  killCharts(); const s=stud(id); if(!s||!needAccess(s)){ v.innerHTML=`<div class="card empty"><i class="fas fa-user-lock"></i><b>Student not found or not in your classes.</b><p><a href="#/students">Back to students</a></p></div>`; return; }
+  recent.push(s.id); const cid=effClass(s,S.year), age=calcAge(s.dob);
+  await loadMarks().catch(e=>{ console.warn(e); S.marks={}; toast("Could not load examination marks.","warn"); });
+  const yrs=[...new Set(YEARS.filter(y=>[1,2,3].some(t=>termRecord(s,y,t))).concat([S.year]))].sort();
+  const st={tab:"overview",year:S.year,term:null};
+  v.innerHTML=head("Student profile","",`<a class="btn" href="#/students"><i class="fas fa-arrow-left"></i> Back</a><button class="btn" id="p-print"><i class="fas fa-print"></i> Print</button><button class="btn" id="p-pdf"><i class="fas fa-file-pdf"></i> PDF</button><button class="btn" id="p-edit"><i class="fas fa-pen"></i> Edit</button><button class="btn" id="p-tr"><i class="fas fa-right-left"></i> Transfer</button>`)+
+  `<div class="card pro-hero"><div class="photo">${s.photo?`<img src="${esc(s.photo)}" alt="">`:esc(initials(s.fullName||s.name))}</div><div style="position:relative;z-index:1"><h2>${esc(s.fullName||s.name)}</h2>
+   <div style="opacity:.9">${esc(s.name&&s.name!==s.fullName?s.name:"")}</div><div class="meta"><span class="badge"><i class="fas fa-id-card"></i> ${esc(s.indexNo||"No admission no.")}</span><span class="badge"><i class="fas fa-school"></i> ${esc(className(cid))}</span>
+   <span class="badge">${s.gender==="Male"?"♂ Male":s.gender==="Female"?"♀ Female":"—"}</span><span class="badge">${age!=null?age+" years":"Age unknown"}</span></div></div></div>
+  <div class="tabs"><button class="tab active" data-t="overview">Overview</button><button class="tab" data-t="academic">Academic results</button><button class="tab" data-t="history">History & activity</button></div>
+  <div id="tp-overview" class="tabpane"></div><div id="tp-academic" class="tabpane hidden"></div><div id="tp-history" class="tabpane hidden"></div>`;
+  const kv=(k,val)=>`<div><small>${k}</small><b>${val}</b></div>`;
+  $("#tp-overview").innerHTML=`<div class="grid g2"><div class="card"><h3><i class="fas fa-user" style="color:var(--primary-2)"></i> Personal details</h3><div class="kv">
+    ${kv("Admission no.",esc(s.indexNo||"—"))}${kv("Student ID",esc(s.id))}${kv("Gender",esc(s.gender||"—"))}${kv("Date of birth",esc(fmtDate(s.dob)))}${kv("Age",age!=null?age+" years":"—")}${kv("Current class ("+S.year+")",esc(className(cid)))}
+    ${kv("Register no.",(ordOf(s,S.year)!=null?ordOf(s,S.year)+1:"—"))}${kv("Admission date",esc(fmtDate(s.admissionDate)))}</div></div>
+    <div class="card"><h3><i class="fas fa-phone" style="color:var(--accent)"></i> Contact & guardian</h3><div class="kv">${kv("Guardian",esc(s.guardianName||"—"))}${kv("Telephone",s.guardianPhone?`<a href="tel:${esc(s.guardianPhone)}">${esc(s.guardianPhone)}</a>`:"—")}${kv("Address",esc(s.address||"—"))}${kv("Notes",esc(s.notes||"—"))}</div></div></div>`;
+  const acad=()=>{ killCharts(); const el=$("#tp-academic"), recs=[1,2,3].map(t=>termRecord(s,st.year,t)); if(!st.term||!recs[st.term-1]) st.term=(recs.findIndex(Boolean)+1)||1; const cur=recs[st.term-1];
+    const cmp=recs.map((r,i)=>`<tr><td><b>${termLabel(i+1)}</b></td>${r?`<td>${r.total}</td><td>${r.avg.toFixed(1)}</td><td>${r.rank?`${r.rank} / ${r.of}`:"—"}</td><td><span class="sc ${scCls(recGrade(r))}">${recGrade(r)}</span></td><td>${esc(className(r.cid))}</td>`:`<td colspan="5" class="sc-na">Marks Not Available</td>`}</tr>`).join("");
+    let main;
+    if(!cur) main=`<div class="empty"><i class="fas fa-file-circle-question"></i><b>Marks Not Available</b><p>No marks were entered for ${termLabel(st.term)} ${st.year}.</p></div>`;
+    else{ const nums=cur.subs.map(x=>({x,n:parseFloat(cur.row[x])})).filter(o=>!isNaN(o.n)), hi=nums.length?nums.reduce((a,b)=>b.n>a.n?b:a):null, lo=nums.length?nums.reduce((a,b)=>b.n<a.n?b:a):null;
+      main=`<div class="grid g4" style="margin-bottom:1rem"><div class="card stat s-blue"><i class="fas fa-sigma"></i><div><b>${cur.total}</b><span>Total marks</span></div></div><div class="card stat s-green"><i class="fas fa-percent"></i><div><b>${cur.avg.toFixed(1)}</b><span>Average (${recGrade(cur)})</span></div></div>
+        <div class="card stat s-gold"><i class="fas fa-trophy"></i><div><b>${cur.rank?cur.rank:"—"}<small style="font-size:.9rem"> / ${cur.of}</small></b><span>Class rank</span></div></div><div class="card stat s-violet"><i class="fas fa-calendar"></i><div><b style="font-size:1.25rem">${st.year}</b><span>${termLabel(st.term)} · ${esc(className(cur.cid))}</span></div></div></div>
+        <div class="grid g2"><div class="card"><h3>Subject marks</h3><div class="tbl-wrap"><table><thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead><tbody>${cur.subs.map(x=>{const val=cur.row[x]; const e=val==null||String(val).trim()===""; const g=gradeOf(val); return `<tr><td>${esc(x)}</td><td>${e?'<span class="sc-na">—</span>':esc(val)}</td><td>${e?"":`<span class="sc ${scCls(g)}">${g}</span>`}</td></tr>`;}).join("")}
+        ${cur.extras.map(x=>`<tr><td>${esc(x)} <small class="sc-na">(not in class subjects)</small></td><td>${esc(cur.row[x])}</td><td></td></tr>`).join("")}</tbody></table></div>
+        <p style="margin:.8rem 0 0;font-size:.85rem;color:var(--muted)">${hi?`Highest: <b>${esc(hi.x)}</b> (${hi.n}) · Lowest: <b>${esc(lo.x)}</b> (${lo.n})`:"No numeric marks."}<br>Average is total ÷ number of class subjects, as in Hindu Schedule. Grades: A ≥75, B ≥60, C ≥45, S &gt;35, W ≤35.</p></div>
+        <div class="card"><h3>Subject performance</h3><div class="chart-box"><canvas id="ch-sub"></canvas></div></div></div>`; }
+    el.innerHTML=`<div class="row no-print" style="margin-bottom:1rem"><select class="sel" id="a-y">${[...new Set(yrs.concat(YEARS))].sort().map(y=>`<option ${y===st.year?"selected":""}>${y}</option>`).join("")}</select>
+      ${[1,2,3].map(t=>`<button class="tab ${t===st.term?"active":""}" data-term="${t}" style="${recs[t-1]?"":"opacity:.6"}">${termLabel(t)}</button>`).join("")}</div>${main}
+      <div class="grid g2" style="margin-top:1rem"><div class="card"><h3><i class="fas fa-scale-balanced" style="color:var(--primary-2)"></i> Term comparison ${st.year}</h3><div class="tbl-wrap"><table><thead><tr><th>Term</th><th>Total</th><th>Avg</th><th>Rank</th><th>Grade</th><th>Class</th></tr></thead><tbody>${cmp}</tbody></table></div></div>
+      <div class="card"><h3><i class="fas fa-chart-line" style="color:var(--accent)"></i> Academic progress</h3><div class="chart-box"><canvas id="ch-prog"></canvas></div></div></div>
+      <div class="card" style="margin-top:1rem"><h3><i class="fas fa-layer-group" style="color:var(--violet)"></i> Subject comparison across terms</h3><div class="chart-box"><canvas id="ch-cmp"></canvas></div></div>`;
+    $("#a-y").onchange=e=>{st.year=+e.target.value;st.term=null;acad();}; $$("[data-term]",el).forEach(b=>b.onclick=()=>{st.term=+b.dataset.term;acad();});
+    if(!window.Chart) return; const col=["rgba(22,115,217,.85)","rgba(32,160,90,.85)","rgba(245,158,11,.9)"];
+    if(cur) chartRefs.push(new Chart($("#ch-sub"),{type:"bar",data:{labels:cur.subs,datasets:[{label:"Marks",data:cur.subs.map(x=>{const n=parseFloat(cur.row[x]);return isNaN(n)?null:n;}),backgroundColor:"rgba(22,115,217,.8)",borderRadius:6}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100},x:{ticks:{autoSkip:false,maxRotation:60,font:{size:10}}}}}}));
+    chartRefs.push(new Chart($("#ch-prog"),{type:"line",data:{labels:[1,2,3].map(termLabel),datasets:[{label:"Average",data:recs.map(r=>r?+r.avg.toFixed(1):null),borderColor:"#1673d9",backgroundColor:"rgba(22,115,217,.15)",fill:true,tension:.3,spanGaps:true,pointRadius:5}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100}}}}));
+    const allSubs=[...new Set(recs.filter(Boolean).flatMap(r=>r.subs))]; chartRefs.push(new Chart($("#ch-cmp"),{type:"bar",data:{labels:allSubs,datasets:[1,2,3].map((t,i)=>({label:termLabel(t),data:allSubs.map(x=>{const r=recs[i]; const n=r?parseFloat(r.row[x]):NaN; return isNaN(n)?null:n;}),backgroundColor:col[i],borderRadius:4}))},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100},x:{ticks:{autoSkip:false,maxRotation:60,font:{size:10}}}}}}));
+  };
+  const hist=async()=>{ const el=$("#tp-history"); el.innerHTML='<div class="empty"><div class="spinner sm" style="margin:0 auto"></div></div>';
+    let logs=[]; try{ const sn=await getDocs(query(collection(db,C.audit),where("studentId","==",s.id))); logs=sn.docs.map(d=>d.data()).sort((a,b)=>tsMs(b.at)-tsMs(a.at)); }catch(e){ console.warn(e); }
+    const tr=(s.transferHistory||[]).slice().reverse(), recAll=YEARS.flatMap(y=>[1,2,3].map(t=>termRecord(s,y,t))).filter(Boolean);
+    el.innerHTML=`<div class="grid g2"><div class="card"><h3><i class="fas fa-graduation-cap" style="color:var(--primary-2)"></i> Academic history</h3>${recAll.length?`<div class="tbl-wrap"><table><thead><tr><th>Year</th><th>Term</th><th>Class</th><th>Total</th><th>Avg</th><th>Rank</th></tr></thead><tbody>${recAll.map(r=>`<tr><td>${r.year}</td><td>${termLabel(r.term)}</td><td>${esc(className(r.cid))}</td><td>${r.total}</td><td>${r.avg.toFixed(1)}</td><td>${r.rank?r.rank+" / "+r.of:"—"}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty" style="padding:1rem">Marks Not Available</div>'}</div>
+      <div class="card"><h3><i class="fas fa-right-left" style="color:var(--gold)"></i> Transfer history</h3>${tr.length?`<div class="timeline">${tr.map(t=>`<div class="t"><i class="fas fa-arrow-right"></i><div><b>${esc(className(t.from))} → ${esc(className(t.to))}</b><br><small>${esc(fmtDate(t.at))} · ${t.mode==="year"?"year "+t.year+" only":"permanent from "+t.year} · by ${esc(t.by||"")}</small></div></div>`).join("")}</div>`:'<div class="empty" style="padding:1rem">No transfers recorded</div>'}</div></div>
+      <div class="card" style="margin-top:1rem"><h3><i class="fas fa-clock-rotate-left" style="color:var(--violet)"></i> Record activity</h3>${logs.length?`<div class="timeline">${logs.map(l=>`<div class="t"><i class="fas fa-circle-dot"></i><div><b>${esc(l.action)}</b> — ${esc(l.details||"")}<br><small>${esc(fmtTs(l.at))} · ${esc(l.byName||"")} (${esc(l.byRole||"")})</small></div></div>`).join("")}</div>`:'<div class="empty" style="padding:1rem">No activity recorded yet</div>'}
+      ${s.createdAt?`<p style="color:var(--muted);font-size:.82rem">Created ${esc(fmtTs(s.createdAt))}${s.createdBy?" by "+esc(s.createdBy):""}</p>`:""}</div>`; };
+  const showTab=t=>{ st.tab=t; $$(".tab[data-t]").forEach(b=>b.classList.toggle("active",b.dataset.t===t)); ["overview","academic","history"].forEach(x=>$("#tp-"+x).classList.toggle("hidden",x!==t)); if(t==="academic") acad(); if(t==="history") hist(); };
+  $$(".tab[data-t]").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+  $("#p-print").onclick=async()=>{ acad(); await hist(); window.print(); };
+  $("#p-edit").onclick=()=>openStudentForm(s); $("#p-tr").onclick=()=>openTransfer(s);
+  $("#p-pdf").onclick=()=>profilePDF(s,yrs);
+};
+function profilePDF(s,yrs){ if(!window.jspdf) return toast("PDF library could not load. Check your internet connection.","error");
+  const {jsPDF}=window.jspdf, d=new jsPDF(), cid=effClass(s,S.year); d.setFontSize(16); d.text("B/Hindu College Welimada",14,15); d.setFontSize(12); d.text("Student Information Sheet",14,22);
+  d.autoTable({startY:28,theme:"grid",styles:{fontSize:10},headStyles:{fillColor:[11,79,156]},body:[["Full name",s.fullName||s.name||""],["Name with initials",s.nameInitials||s.name||""],["Admission no.",s.indexNo||""],["Class ("+S.year+")",className(cid)],["Gender",s.gender||""],["Date of birth",s.dob?fmtDate(s.dob):""],["Age",calcAge(s.dob)??""],["Admission date",s.admissionDate?fmtDate(s.admissionDate):""],["Guardian",s.guardianName||""],["Telephone",s.guardianPhone||""],["Address",s.address||""]]});
+  let y=d.lastAutoTable.finalY+8; const rows=YEARS.flatMap(yy=>[1,2,3].map(t=>termRecord(s,yy,t))).filter(Boolean);
+  d.setFontSize(12); d.text("Examination results",14,y);
+  if(rows.length) d.autoTable({startY:y+3,head:[["Year","Term","Class","Total","Average","Rank"]],body:rows.map(r=>[r.year,termLabel(r.term),className(r.cid),r.total,r.avg.toFixed(1),r.rank?r.rank+"/"+r.of:"—"]),styles:{fontSize:9},headStyles:{fillColor:[11,79,156]}}); else d.text("Marks Not Available",14,y+8);
+  d.save(`Student_${(s.indexNo||s.id).replace(/[^\w-]+/g,"_")}.pdf`); logAudit("export",s,"Profile PDF"); }
+
+/* ================= CLASSES ================= */
+routes.classes = async v => { const cls=classIds().filter(canManage), mx=Math.max(1,...cls.map(c=>members(c).length));
+  v.innerHTML=head("Classes",`${cls.length} class${cls.length===1?"":"es"} · ${S.year}`)+(cls.length?`<div class="grid g3">${cls.map(c=>{ const m=members(c), b=m.filter(s=>s.gender==="Male").length, g=m.filter(s=>s.gender==="Female").length;
+    return `<div class="card cls-card" data-c="${esc(c)}"><div class="row" style="justify-content:space-between"><h3 style="margin:0"><i class="fas fa-school" style="color:var(--primary-2)"></i> ${esc(className(c))}</h3><span class="badge b-c">${m.length} students</span></div>
+    <div class="row" style="margin-top:.7rem"><span class="badge b-m">♂ ${b}</span><span class="badge b-f">♀ ${g}</span>${m.length-b-g?`<span class="badge b-y">? ${m.length-b-g}</span>`:""}</div><div class="bar"><i style="width:${Math.round(m.length/mx*100)}%"></i></div></div>`; }).join("")}</div>`:`<div class="card empty"><i class="fas fa-school-circle-xmark"></i>No class assigned to your account.</div>`);
+  $$(".cls-card",v).forEach(c=>c.onclick=()=>{ LS.cls=c.dataset.c; LS.page=1; location.hash="#/students"; }); };
+
+/* ================= REGISTER ORDER ================= */
+routes.order = async (v,arg) => { const cls=classIds().filter(canManage); if(!cls.length){ v.innerHTML=head("Register Order","")+`<div class="card empty">No class assigned to your account.</div>`; return; }
+  let cid=cls.includes(arg)?arg:(LS.cls&&cls.includes(LS.cls)?LS.cls:cls[0]), list=[], dirty=false;
+  v.innerHTML=head("Register Order",`Drag students, or use the arrows. The saved order is used by Hindu Schedule for ${S.year}.`,`<button class="btn primary" id="o-save"><i class="fas fa-floppy-disk"></i> Save order</button>`)+
+  `<div class="card"><div class="filters"><select id="o-c" class="sel">${cls.map(c=>`<option value="${esc(c)}" ${c===cid?"selected":""}>${esc(className(c))}</option>`).join("")}</select><button class="btn sm" id="o-az"><i class="fas fa-arrow-down-a-z"></i> Sort by name</button><button class="btn sm" id="o-gn"><i class="fas fa-venus-mars"></i> Boys then girls</button></div><div class="olist" id="o-list"></div></div>`;
+  const draw=()=>{ $("#o-list").innerHTML=list.length?list.map((s,i)=>`<div class="orow" draggable="true" data-id="${esc(s.id)}"><i class="fas fa-grip-vertical grip"></i><span class="no">${i+1}</span>${avatarOf(s)}<div style="flex:1"><b>${esc(s.name||s.fullName)}</b><br><small style="color:var(--muted)">${esc(s.indexNo||"")}</small></div>${genderBadge(s)}
+      <button class="btn sm" data-mv="-1" ${i===0?"disabled":""} aria-label="Move up"><i class="fas fa-arrow-up"></i></button><button class="btn sm" data-mv="1" ${i===list.length-1?"disabled":""} aria-label="Move down"><i class="fas fa-arrow-down"></i></button></div>`).join(""):'<div class="empty">No students in this class.</div>'; };
+  const load=()=>{ list=members(cid).slice(); dirty=false; draw(); };
+  load(); const box=$("#o-list"); let dragId=null;
+  box.addEventListener("click",e=>{ const b=e.target.closest("[data-mv]"); if(!b) return; const id=b.closest(".orow").dataset.id, i=list.findIndex(s=>s.id===id), j=i+Number(b.dataset.mv); if(j<0||j>=list.length) return; [list[i],list[j]]=[list[j],list[i]]; dirty=true; draw(); });
+  box.addEventListener("dragstart",e=>{ const r=e.target.closest(".orow"); if(!r) return; dragId=r.dataset.id; r.classList.add("drag"); e.dataTransfer.effectAllowed="move"; try{e.dataTransfer.setData("text/plain",dragId);}catch(x){} });
+  box.addEventListener("dragend",()=>{ dragId=null; $$(".orow",box).forEach(r=>r.classList.remove("drag","over")); });
+  box.addEventListener("dragover",e=>{ e.preventDefault(); const r=e.target.closest(".orow"); $$(".orow",box).forEach(x=>x.classList.toggle("over",x===r)); });
+  box.addEventListener("drop",e=>{ e.preventDefault(); const r=e.target.closest(".orow"); if(!r||!dragId||r.dataset.id===dragId) return; const from=list.findIndex(s=>s.id===dragId), to=list.findIndex(s=>s.id===r.dataset.id); const [m]=list.splice(from,1); list.splice(to,0,m); dirty=true; draw(); });
+  $("#o-c").onchange=async e=>{ if(dirty&&!await confirmBox("Discard changes?","You have unsaved order changes.","Discard")){ e.target.value=cid; return; } cid=e.target.value; LS.cls=cid; load(); };
+  $("#o-az").onclick=()=>{ list.sort((a,b)=>(a.name||"").localeCompare(b.name||"")); dirty=true; draw(); };
+  $("#o-gn").onclick=()=>{ const k=s=>s.gender==="Male"?0:s.gender==="Female"?1:2; list=list.map((s,i)=>({s,i})).sort((a,b)=>k(a.s)-k(b.s)||a.i-b.i).map(x=>x.s); dirty=true; draw(); };
+  $("#o-save").onclick=ev=>busy(ev.currentTarget,async()=>{ try{ await saveOrder(cid,list.map(s=>s.id)); dirty=false; toast("Register order saved and synced with Hindu Schedule."); }catch(e){ toast(e.message||"Save failed","error"); } });
+};
+
+/* ================= BULK IMPORT (CSV) ================= */
+const IMP_COLS={ indexNo:["indexno","admissionno","admissionnumber","admission","admno","id","index"], fullName:["fullname","name","studentname","full name"], nameInitials:["nameinitials","initials","namewithinitials"],
+  gender:["gender","sex"], dob:["dob","dateofbirth","birthdate"], cls:["class","classname","grade"], admissionDate:["admissiondate","admitted"], address:["address"], guardianName:["guardianname","guardian","parent","parentname"], guardianPhone:["guardianphone","phone","tel","telephone","parentphone","contact"] };
+routes.import = async v => { const cls=classIds().filter(canManage); let rows=[];
+  v.innerHTML=head("Bulk Import","Add many students at once from a CSV file",`<button class="btn" id="i-tpl"><i class="fas fa-download"></i> Download template</button>`)+
+   (cls.length?`<div class="card"><div class="note info" style="margin-bottom:1rem"><i class="fas fa-circle-info"></i> Columns: <b>admissionNo, fullName, nameInitials, gender, dob (YYYY-MM-DD), class, admissionDate, address, guardianName, guardianPhone</b>. Class must match a class name you manage (e.g. “Grade 04”). Rows with duplicate admission numbers are skipped. Students are added to ${S.year}.</div>
+   <input type="file" id="i-file" accept=".csv,text/csv"><div id="i-out" style="margin-top:1rem"></div></div>`:`<div class="card empty">No class assigned to your account.</div>`);
+  $("#i-tpl").onclick=()=>download("student_import_template.csv",toCSV([["admissionNo","fullName","nameInitials","gender","dob","class","admissionDate","address","guardianName","guardianPhone"],["A1001","Example Full Name","E. Name","Male","2015-04-12",className(cls[0]||"")||"Grade 04","2026-01-05","Welimada","Guardian Name","0771234567"]]));
+  const f=$("#i-file"); if(!f) return;
+  f.onchange=async()=>{ const file=f.files[0]; if(!file) return; const raw=parseCSV(await file.text()); if(raw.length<2) return toast("The file has no data rows.","error");
+    const hdr=raw[0].map(h=>h.trim().toLowerCase().replace(/[\s_\-.]/g,"")), col={}; Object.entries(IMP_COLS).forEach(([k,al])=>{ const i=hdr.findIndex(h=>al.map(a=>a.replace(/[\s_\-.]/g,"")).includes(h)); if(i>=0) col[k]=i; });
+    if(col.fullName==null||col.indexNo==null||col.cls==null||col.gender==null) return toast("Required columns missing: admissionNo, fullName, gender, class.","error");
+    const seen=new Set(), known=new Set(S.students.map(s=>normIdx(s.indexNo)).concat((S.archive||[]).map(s=>normIdx(s.indexNo))));
+    rows=raw.slice(1).map((r,n)=>{ const g=k=>col[k]!=null?(r[col[k]]||"").trim():""; const gender=/^m/i.test(g("gender"))?"Male":/^f/i.test(g("gender"))?"Female":"";
+      const cid=classIds().find(c=>className(c).toLowerCase()===g("cls").toLowerCase()); const rec={indexNo:g("indexNo"),fullName:g("fullName"),nameInitials:g("nameInitials"),gender,dob:g("dob"),admissionDate:g("admissionDate"),address:g("address"),guardianName:g("guardianName"),guardianPhone:g("guardianPhone"),classId:cid||""};
+      let err=validateStudent(rec,{isNew:true}).join(" "); const k=normIdx(rec.indexNo); if(!err&&known.has(k)) err="Duplicate admission number (already registered)."; else if(!err&&seen.has(k)) err="Duplicate within the file."; if(!err) seen.add(k);
+      return {n:n+2,rec,err}; });
+    const ok=rows.filter(r=>!r.err).length; $("#i-out").innerHTML=`<p><b>${ok}</b> ready to import · <b style="color:var(--danger)">${rows.length-ok}</b> skipped</p><div class="tbl-wrap" style="max-height:320px;overflow:auto"><table><thead><tr><th>Row</th><th>Admission no.</th><th>Name</th><th>Class</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.n}</td><td>${esc(r.rec.indexNo)}</td><td>${esc(r.rec.fullName)}</td><td>${esc(r.rec.classId?className(r.rec.classId):"?")}</td><td>${r.err?`<span class="badge b-r">${esc(r.err)}</span>`:'<span class="badge b-g">Ready</span>'}</td></tr>`).join("")}</tbody></table></div>
+      <div class="row" style="margin-top:1rem"><button class="btn primary" id="i-go" ${ok?"":"disabled"}><i class="fas fa-file-import"></i> Import ${ok} students</button></div>`;
+    $("#i-go").onclick=async ev=>{ if(!await confirmBox("Import students",`Add ${ok} students to the database? They will appear in Hindu Schedule immediately.`,"Import")) return;
+      let done=0,fail=0; await busy(ev.currentTarget,async()=>{ for(const r of rows.filter(x=>!x.err)){ try{ await addStudent(r.rec,null); done++; }catch(e){ fail++; r.err=e.message; } } });
+      toast(`Imported ${done} student${done===1?"":"s"}${fail?`, ${fail} failed`:""}.`,fail?"warn":"success"); logAudit("import",null,`CSV import: ${done} added, ${fail} failed`); $("#i-out").innerHTML=`<div class="note info">Import finished: ${done} added${fail?`, ${fail} failed`:""}. <a href="#/students">View students</a></div>`; }; };
+};
+
+/* ================= STAFF (Principal) ================= */
+routes.staff = async v => { if(!isAdminLevel()) return denied(v);
+  let body;
+  if(!isRealAdminAccount()){ body=`<div class="note"><i class="fas fa-lock"></i> The staff list is protected by the database rules and can only be read when signed in as <b>WHC@Admin</b>. Your own account has full access to all students.</div>`; }
+  else{ const sn=await getDocs(collection(db,C.staff)); const st=sn.docs.map(d=>{const x=d.data(); return {name:x.name||"",role:x.role||"teacher",className:x.className||"",subject:x.subject||""};}).sort((a,b)=>a.name.localeCompare(b.name));
+    S.staff=st; body=`<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Assigned class</th><th>Students</th><th>Subject</th><th>Access in SManagement</th></tr></thead><tbody>${st.map(x=>{ const cid=classIds().find(c=>c===x.className||className(c)===x.className); const n=cid?members(cid).length:"—";
+      const acc=["principal","deputy_principal","vice_principal"].includes(x.role)?"Entire school":x.role==="sectional_head"?"Own class + parallel classes of the same grade":cid?"Own class only":"No class — no student access"; return `<tr><td><b>${esc(x.name)}</b></td><td><span class="badge b-c">${esc(ROLE_LABEL[x.role]||x.role)}</span></td><td>${esc(x.className||"—")}</td><td>${n}</td><td>${esc(x.subject||"—")}</td><td>${esc(acc)}</td></tr>`; }).join("")}</tbody></table></div>`; }
+  v.innerHTML=head("Staff & Permissions","Roles and class assignments come from Teacher Management")+`<div class="card">${body}</div>`; };
+const denied = v => { v.innerHTML=`<div class="card empty"><i class="fas fa-user-lock"></i><b>Principal access required</b></div>`; };
+
+/* ================= ARCHIVE (Principal) ================= */
+routes.archive = async v => { if(!isAdminLevel()) return denied(v); let list; try{ list=await loadArchive(true); }catch(e){ v.innerHTML=head("Archive","")+`<div class="card note">${/permission/.test(String(e.code))?"Publish the updated FireStore.rules first (see README).":esc(e.message)}</div>`; return; }
+  list=[...list].sort((a,b)=>tsMs(b.archivedAt)-tsMs(a.archivedAt));
+  v.innerHTML=head("Archive",`${list.length} archived student${list.length===1?"":"s"} — marks are kept and the student can be restored`)+`<div class="card">${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Student</th><th>Admission no.</th><th>Last class</th><th>Archived</th><th>By</th><th></th></tr></thead><tbody>${list.map(s=>`<tr><td><div class="sname">${avatarOf(s)}<div><b>${esc(s.name||s.fullName)}</b></div></div></td><td>${esc(s.indexNo||"")}</td><td>${esc(className(s.archivedFromClass||s.classId))}</td><td>${esc(fmtTs(s.archivedAt))}</td><td>${esc(s.archivedBy||"")}</td><td><button class="btn sm green" data-rs="${esc(s.id)}"><i class="fas fa-rotate-left"></i> Restore</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty"><i class="fas fa-box-open"></i>The archive is empty.</div>'}</div>`;
+  v.onclick=async e=>{ const b=e.target.closest("[data-rs]"); if(!b) return; const a=S.archive.find(x=>x.id===b.dataset.rs); if(!a||!await confirmBox("Restore student",`Restore <b>${esc(a.name||a.fullName)}</b> to the class lists and Hindu Schedule?`,"Restore")) return;
+    try{ await restoreStudent(a); toast("Student restored."); rerender(); }catch(x){ toast(x.message,"error"); } }; };
+
+/* ================= ACTIVITY LOG (Principal) ================= */
+routes.activity = async v => { if(!isAdminLevel()) return denied(v); let logs=[];
+  try{ const sn=await getDocs(query(collection(db,C.audit),orderBy("at","desc"),limit(300))); logs=sn.docs.map(d=>d.data()); }catch(e){ v.innerHTML=head("Activity Log","")+`<div class="card note">${/permission/.test(String(e.code))?"Publish the updated FireStore.rules first (see README).":esc(e.message)}</div>`; return; }
+  const acts=[...new Set(logs.map(l=>l.action))];
+  v.innerHTML=head("Activity Log",`Latest ${logs.length} changes to student records`,`<button class="btn" id="a-csv"><i class="fas fa-file-csv"></i> CSV</button>`)+`<div class="card"><div class="filters"><input type="search" id="a-q" placeholder="Search student, staff, details…"><select id="a-a"><option value="">All actions</option>${acts.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div><div id="a-t"></div></div>`;
+  const view=()=>{ const q=$("#a-q").value.trim().toLowerCase(), a=$("#a-a").value; const l=logs.filter(x=>(!a||x.action===a)&&(!q||[x.studentName,x.byName,x.details,x.action].some(t=>String(t||"").toLowerCase().includes(q))));
+    $("#a-t").innerHTML=l.length?`<div class="tbl-wrap"><table><thead><tr><th>When</th><th>Action</th><th>Student</th><th>Class</th><th>Details</th><th>By</th></tr></thead><tbody>${l.map(x=>`<tr><td>${esc(fmtTs(x.at))}</td><td><span class="badge ${x.action==="archive"?"b-r":x.action==="add"||x.action==="restore"?"b-g":"b-c"}">${esc(x.action)}</span></td><td>${esc(x.studentName||"—")}</td><td>${esc(x.classId?className(x.classId):"—")}</td><td>${esc(x.details||"")}</td><td>${esc(x.byName||"")}<br><small style="color:var(--muted)">${esc(x.byRole||"")}</small></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No matching activity.</div>'; return l; };
+  view(); $("#a-q").oninput=view; $("#a-a").onchange=view;
+  $("#a-csv").onclick=()=>{ const l=view(); download("activity_log.csv",toCSV([["When","Action","Student","Class","Details","By","Role"],...l.map(x=>[fmtTs(x.at),x.action,x.studentName,x.classId?className(x.classId):"",x.details,x.byName,x.byRole])])); }; };
+
+/* ================= BACKUP & RECOVERY (Principal) ================= */
+routes.backup = async v => { if(!isAdminLevel()) return denied(v);
+  v.innerHTML=head("Backup & Recovery","Export every student record, or restore missing students from a backup file")+
+  `<div class="grid g2"><div class="card"><h3><i class="fas fa-download" style="color:var(--primary-2)"></i> Create backup</h3><p style="color:var(--muted);margin-top:0">Downloads a JSON file with all students (including photographs), archived students and class settings. Examination marks are not included — back those up with Backup.html.</p><button class="btn primary" id="bk-go"><i class="fas fa-file-export"></i> Download backup</button></div>
+   <div class="card"><h3><i class="fas fa-upload" style="color:var(--accent)"></i> Restore from backup</h3><p style="color:var(--muted);margin-top:0">Only students that are <b>missing</b> are added. Existing records are never overwritten, and admission numbers already in use are skipped.</p><input type="file" id="bk-file" accept=".json,application/json"><div id="bk-out" style="margin-top:1rem"></div></div></div>`;
+  $("#bk-go").onclick=async ev=>busy(ev.currentTarget,async()=>{ try{ const arc=await loadArchive(true).catch(()=>[]); const clean=o=>JSON.parse(JSON.stringify(o,(k,val)=>val&&typeof val==="object"&&("seconds" in val)&&("nanoseconds" in val||typeof val.toMillis==="function")?{__ts:tsMs(val)}:val));
+    const data={app:"Hindu SManagement",version:1,exportedAt:new Date().toISOString(),by:S.user.name,students:clean(S.students),archive:clean(arc),classes:clean(Object.values(S.classes))};
+    download(`SManagement_backup_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(data),"application/json"); toast(`Backup created: ${S.students.length} students.`); logAudit("backup",null,`Backup downloaded (${S.students.length} students)`); }catch(e){ toast(e.message,"error"); } });
+  $("#bk-file").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; let j; try{ j=JSON.parse(await f.text()); if(j.app!=="Hindu SManagement"||!Array.isArray(j.students)) throw 0; }catch(x){ return toast("This is not a valid SManagement backup file.","error"); }
+    const have=new Set(S.students.map(s=>s.id)), idx=new Set(S.students.map(s=>normIdx(s.indexNo))), arc=await loadArchive().catch(()=>[]), arcIds=new Set(arc.map(s=>s.id));
+    const todo=j.students.filter(s=>s.id&&!have.has(s.id)&&!arcIds.has(s.id)&&!(s.indexNo&&idx.has(normIdx(s.indexNo)))); const skip=j.students.length-todo.length;
+    $("#bk-out").innerHTML=`<p>${j.students.length} students in file · <b>${todo.length}</b> missing (will be restored) · ${skip} already present or in conflict (skipped)</p><button class="btn green" id="bk-do" ${todo.length?"":"disabled"}><i class="fas fa-rotate-left"></i> Restore ${todo.length}</button>`;
+    $("#bk-do").onclick=ev=>busy(ev.currentTarget,async()=>{ if(!await confirmBox("Restore students",`Add ${todo.length} missing students from the backup?`,"Restore")) return; let n=0;
+      try{ for(const part of chunk(todo,200)){ const b=writeBatch(db); part.forEach(s=>{ const {id,...d}=s; const fix=o=>{ Object.keys(o).forEach(k=>{ if(o[k]&&typeof o[k]==="object"&&"__ts" in o[k]) o[k]={seconds:Math.floor(o[k].__ts/1000),nanoseconds:0}; }); return o; };
+          b.set(doc(db,C.students,id),{...fix(d),updatedAt:serverTimestamp(),updatedBy:S.user.name}); if(d.indexNo) b.set(doc(db,C.locks,lockId(d.indexNo)),{studentId:id,indexNo:d.indexNo,at:serverTimestamp()}); n++; });
+          b.set(auditRef(),auditEntry("restore",null,`Backup restore: ${part.length} students`)); await b.commit(); }
+        toast(`Restored ${n} students.`); await loadAll(); rerender(); }catch(x){ toast(x.message||"Restore failed","error"); } }); }; };
+
+/* ================= GLOBAL SEARCH / TOP BAR ================= */
+function initTopbar(){
+  const gs=$("#gsearch"), box=$("#gresults"); let sel=-1, cur=[];
+  const draw=()=>{ const q=gs.value; if(!q.trim()){ box.style.display="none"; return; } cur=searchStudents(q,10); sel=cur.length?0:-1;
+    box.innerHTML=cur.length?cur.map((s,i)=>`<div class="r ${i===0?"sel":""}" data-id="${esc(s.id)}">${avatarOf(s)}<div style="flex:1"><b>${esc(s.fullName||s.name)}</b><br><small style="color:var(--muted)">${esc(s.indexNo||"")} · ${esc(className(effClass(s,S.year)))}</small></div>${genderBadge(s)}</div>`).join(""):'<div class="empty" style="padding:1rem">No matching students</div>'; box.style.display="block"; };
+  const open=id=>{ box.style.display="none"; gs.value=""; location.hash="#/student/"+encodeURIComponent(id); };
+  gs.oninput=draw; gs.onfocus=draw;
+  gs.onkeydown=e=>{ if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); if(!cur.length) return; sel=(sel+(e.key==="ArrowDown"?1:-1)+cur.length)%cur.length; $$(".r",box).forEach((r,i)=>r.classList.toggle("sel",i===sel)); }
+    else if(e.key==="Enter"&&cur[sel]) open(cur[sel].id); else if(e.key==="Escape") box.style.display="none"; };
+  box.onmousedown=e=>{ const r=e.target.closest(".r[data-id]"); if(r) open(r.dataset.id); };
+  document.addEventListener("click",e=>{ if(!e.target.closest(".gsearch")) box.style.display="none"; });
+  const ys=$("#year-sel"); ys.innerHTML=YEARS.map(y=>`<option ${y===S.year?"selected":""}>${y}</option>`).join(""); ys.onchange=()=>{ S.year=+ys.value; sessionStorage.setItem("sm_year",S.year); rerender(); };
+  $("#btn-menu").onclick=()=>{ if(window.innerWidth<=900) document.body.classList.toggle("mob-open"); else { document.body.classList.toggle("collapsed"); localStorage.setItem("sm_collapsed",document.body.classList.contains("collapsed")?"1":"0"); } };
+  $("#scrim").onclick=()=>document.body.classList.remove("mob-open");
+  $("#btn-theme").onclick=()=>{ const t=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=t; localStorage.setItem("sm_theme",t); $("#btn-theme i").className="fas "+(t==="dark"?"fa-sun":"fa-moon"); rerenderCharts(); };
+  $("#btn-logout").onclick=async()=>{ if(!await confirmBox("Log out","Sign out of Hindu SManagement?","Log out")) return; sessionStorage.removeItem("whc_session"); try{ await signOut(auth); }catch(e){} location.hash=""; location.reload(); };
+  $("#u-name").textContent=S.user.name; $("#u-role").textContent=roleLabel(S.user); $("#u-av").textContent=initials(S.user.name);
+}
+const rerenderCharts=()=>{ if(chartRefs.length) rerender(); };
+
+/* ================= BOOT ================= */
+async function startApp(){
+  S.year=Number(sessionStorage.getItem("sm_year"))||Math.min(Math.max(new Date().getFullYear(),YEARS[0]),YEARS[YEARS.length-1]); if(!YEARS.includes(S.year)) S.year=BASE_YEAR;
+  $("#login-page").classList.add("hidden"); $("#boot").classList.remove("hidden");
+  try{ await loadAll(); }catch(e){ console.error(e); $("#boot").innerHTML=`<div class="card empty" style="max-width:420px"><i class="fas fa-database"></i><b>Could not load the school database</b><p>${esc(/permission/.test(String(e.code))?MSG.perm:MSG.net)}</p><button class="btn primary" onclick="location.reload()">Retry</button></div>`; return; }
+  if(localStorage.getItem("sm_collapsed")==="1"&&window.innerWidth>900) document.body.classList.add("collapsed");
+  buildNav(); initTopbar(); $("#boot").classList.add("hidden"); $("#app").classList.remove("hidden");
+  window.addEventListener("hashchange",route); route();
+}
+function showLogin(msg){ $("#boot").classList.add("hidden"); $("#login-page").classList.remove("hidden"); if(msg){ const e=$("#login-err"); e.textContent=msg; e.style.display="block"; } }
+(async function boot(){
+  const th=localStorage.getItem("sm_theme"); if(th){ document.documentElement.dataset.theme=th; }
+  $("#btn-theme i").className="fas "+(document.documentElement.dataset.theme==="dark"?"fa-sun":"fa-moon");
+  $("#lp-eye").onclick=()=>{ const i=$("#lp"); i.type=i.type==="password"?"text":"password"; $("#lp-eye i").className="fas "+(i.type==="password"?"fa-eye":"fa-eye-slash"); };
+  $("#login-form").onsubmit=async e=>{ e.preventDefault(); const btn=$("#login-btn"), err=$("#login-err"); err.style.display="none"; btn.disabled=true; btn.innerHTML='<span class="spinner sm" style="display:inline-block;border-color:rgba(0,0,0,.2);border-top-color:#3a2600"></span>';
+    try{ const u=await login($("#lu").value,$("#lp").value); S.user=u; sessSet(u); _scope=null; await startApp(); }
+    catch(x){ err.textContent=x.message||MSG.bad; err.style.display="block"; }
+    finally{ btn.disabled=false; btn.innerHTML='<i class="fas fa-right-to-bracket"></i> Sign In'; } };
+  try{ await ensureAuth(); }catch(e){ console.error(e); }
+  const sess=sessGet(); if(sess&&sess.id){ if(sess.id==="whc-admin"&&!isRealAdminAccount()){ sessionStorage.removeItem("whc_session"); showLogin(); return; } S.user=sess; _scope=null; await startApp(); } else showLogin();
+})();
+window.__SM={S,effClass,members,termRecord};
+</script>
+</body>
+</html>
