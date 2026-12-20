@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Private tools are excluded from search results with noindex meta tags.
+# (They are not blocked here so that crawlers can read that noindex instruction.)
+
+Sitemap: https://hinducollegewellimada-code.github.io/Portal/sitemap.xml
